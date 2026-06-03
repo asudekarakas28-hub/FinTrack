@@ -1,0 +1,3122 @@
+/* ==========================================================================
+   FinTrack Premium Design System - User Auth & Dashboard Styling
+   ========================================================================== */
+
+/* --- 1. Global Değişkenler --- */
+:root {
+  --font-main: 'Plus Jakarta Sans', sans-serif;
+
+  /* Modern Koyu Tema Renk Paleti */
+  --bg-main: #060813;
+  --bg-card: rgba(15, 22, 42, 0.65);
+  --bg-card-hover: rgba(30, 41, 59, 0.75);
+  --border-glass: rgba(255, 255, 255, 0.07);
+  --border-glass-active: rgba(255, 255, 255, 0.15);
+
+  /* Vurgu Renkleri */
+  --color-primary: #06b6d4;
+  /* Neon Cyan */
+  --color-secondary: #10b981;
+  /* Emerald */
+  --color-accent: #6366f1;
+  /* Indigo */
+  --color-danger: #f43f5e;
+  /* Rose */
+  --color-warning: #f59e0b;
+  /* Amber */
+  --color-success: #10b981;
+
+  /* Yazı Renkleri */
+  --text-light: #f9fafb;
+  --text-muted: #9ca3af;
+  --text-dim: #6b7280;
+
+  /* Gölgeler & Sınırlar */
+  --shadow-neon: 0 0 20px rgba(6, 182, 212, 0.1);
+  --shadow-deep: 0 15px 35px -10px rgba(0, 0, 0, 0.7);
+  --radius-lg: 16px;
+  --radius-md: 10px;
+  --radius-full: 9999px;
+
+  /* Geçiş Efektleri */
+  --transition-smooth: all 0.3s cubic-bezier(0.4, 0, 0.2, 1);
+  --transition-fast: all 0.15s ease;
+}
+
+/* --- 2. Temel Ayarlar --- */
+* {
+  box-sizing: border-box;
+  margin: 0;
+  padding: 0;
+}
+
+html,
+body {
+  width: 100%;
+  min-height: 100vh;
+  background-color: var(--bg-main);
+  color: var(--text-light);
+  font-family: var(--font-main);
+  line-height: 1.6;
+  overflow-x: hidden;
+  position: relative;
+}
+
+/* Küresel Utility Sınıfları */
+.hidden {
+  display: none !important;
+}
+
+/* --- 3. Glow Küreleri --- */
+.glow-orb {
+  position: absolute;
+  width: 450px;
+  height: 450px;
+  border-radius: var(--radius-full);
+  filter: blur(140px);
+  opacity: 0.13;
+  z-index: -1;
+  pointer-events: none;
+  animation: floatOrb 18s infinite alternate ease-in-out;
+}
+
+.orb-1 {
+  background: var(--color-primary);
+  top: -80px;
+  right: -50px;
+}
+
+.orb-2 {
+  background: var(--color-accent);
+  bottom: -100px;
+  left: -80px;
+  animation-delay: 4s;
+}
+
+@keyframes floatOrb {
+  0% {
+    transform: translate(0, 0) scale(1);
+  }
+
+  100% {
+    transform: translate(30px, 30px) scale(1.1);
+  }
+}
+
+/* --- 4. Header (Üst Alan) --- */
+.app-header {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  padding: 16px 8%;
+  background: rgba(6, 8, 19, 0.55);
+  backdrop-filter: blur(12px);
+  -webkit-backdrop-filter: blur(12px);
+  border-bottom: 1px solid var(--border-glass);
+  position: sticky;
+  top: 0;
+  z-index: 100;
+}
+
+.logo {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+}
+
+.logo-icon {
+  width: 38px;
+  height: 38px;
+  background: linear-gradient(135deg, var(--color-primary), var(--color-accent));
+  border-radius: var(--radius-md);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  font-size: 1.15rem;
+  color: var(--text-light);
+  box-shadow: 0 4px 15px rgba(6, 182, 212, 0.25);
+}
+
+.logo-text {
+  font-size: 1.4rem;
+  font-weight: 800;
+  letter-spacing: -0.5px;
+}
+
+.logo-text .highlight {
+  background: linear-gradient(to right, var(--color-primary), var(--color-secondary));
+  -webkit-background-clip: text;
+  background-clip: text;
+  -webkit-text-fill-color: transparent;
+}
+
+/* Header Sağ Panel */
+.header-right {
+  display: flex;
+  align-items: center;
+  gap: 20px;
+}
+
+.system-status {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  background: rgba(255, 255, 255, 0.04);
+  border: 1px solid var(--border-glass);
+  padding: 6px 14px;
+  border-radius: var(--radius-full);
+}
+
+.status-dot {
+  width: 7px;
+  height: 7px;
+  border-radius: 50%;
+  background-color: var(--color-warning);
+}
+
+.status-dot.pinging {
+  box-shadow: 0 0 0 0 rgba(245, 158, 11, 0.7);
+  animation: statusPulse 1.5s infinite;
+}
+
+.status-dot.success {
+  background-color: var(--color-secondary);
+  box-shadow: 0 0 0 0 rgba(16, 185, 129, 0.7);
+  animation: statusPulseGreen 1.5s infinite;
+}
+
+.status-dot.danger {
+  background-color: var(--color-danger);
+  box-shadow: 0 0 0 0 rgba(244, 63, 94, 0.7);
+  animation: statusPulseRed 1.5s infinite;
+}
+
+.status-text {
+  font-size: 0.8rem;
+  font-weight: 500;
+}
+
+@keyframes statusPulse {
+  0% {
+    transform: scale(0.95);
+    box-shadow: 0 0 0 0 rgba(245, 158, 11, 0.7);
+  }
+
+  70% {
+    transform: scale(1);
+    box-shadow: 0 0 0 6px rgba(245, 158, 11, 0);
+  }
+
+  100% {
+    transform: scale(0.95);
+    box-shadow: 0 0 0 0 rgba(245, 158, 11, 0);
+  }
+}
+
+@keyframes statusPulseGreen {
+  0% {
+    transform: scale(0.95);
+    box-shadow: 0 0 0 0 rgba(16, 185, 129, 0.7);
+  }
+
+  70% {
+    transform: scale(1);
+    box-shadow: 0 0 0 6px rgba(16, 185, 129, 0);
+  }
+
+  100% {
+    transform: scale(0.95);
+    box-shadow: 0 0 0 0 rgba(16, 185, 129, 0);
+  }
+}
+
+@keyframes statusPulseRed {
+  0% {
+    transform: scale(0.95);
+    box-shadow: 0 0 0 0 rgba(244, 63, 94, 0.7);
+  }
+
+  70% {
+    transform: scale(1);
+    box-shadow: 0 0 0 6px rgba(244, 63, 94, 0);
+  }
+
+  100% {
+    transform: scale(0.95);
+    box-shadow: 0 0 0 0 rgba(244, 63, 94, 0);
+  }
+}
+
+/* Profil Widget (Header'daki Kullanıcı Profili) */
+.user-profile-header {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  background: rgba(99, 102, 241, 0.08);
+  border: 1px solid rgba(99, 102, 241, 0.15);
+  padding: 4px 10px;
+  border-radius: var(--radius-full);
+}
+
+.user-avatar {
+  width: 28px;
+  height: 28px;
+  background: linear-gradient(135deg, var(--color-accent), var(--color-primary));
+  border-radius: 50%;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  font-weight: 700;
+  font-size: 0.8rem;
+  color: var(--text-light);
+}
+
+.user-name-text {
+  font-size: 0.85rem;
+  font-weight: 600;
+  color: var(--text-light);
+  max-width: 120px;
+  white-space: nowrap;
+  overflow: hidden;
+  text-overflow: ellipsis;
+}
+
+.btn-logout {
+  background: transparent;
+  border: none;
+  color: var(--text-muted);
+  cursor: pointer;
+  padding: 4px 6px;
+  font-size: 0.95rem;
+  transition: var(--transition-fast);
+}
+
+.btn-logout:hover {
+  color: var(--color-danger);
+  transform: scale(1.1);
+}
+
+/* --- 5. Main Layout --- */
+.main-container {
+  max-width: 1000px;
+  margin: 40px auto;
+  padding: 0 20px;
+  min-height: 70vh;
+}
+
+/* Glassmorphism Alt Yapısı */
+.glass {
+  background: var(--bg-card);
+  backdrop-filter: blur(16px);
+  -webkit-backdrop-filter: blur(16px);
+  border: 1px solid var(--border-glass);
+  border-radius: var(--radius-lg);
+  box-shadow: var(--shadow-deep);
+  transition: var(--transition-smooth);
+}
+
+.glass:hover {
+  border-color: var(--border-glass-active);
+}
+
+/* --- 6. Auth Screens (Login / Register) --- */
+.auth-section {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  gap: 25px;
+  padding: 20px 0;
+  animation: fadeIn 0.4s ease-in-out;
+}
+
+.auth-card {
+  width: 100%;
+  max-width: 440px;
+  padding: 35px;
+}
+
+.auth-header {
+  text-align: center;
+  margin-bottom: 25px;
+}
+
+.auth-header h2 {
+  font-size: 1.8rem;
+  font-weight: 800;
+  letter-spacing: -0.5px;
+  margin-bottom: 6px;
+}
+
+.auth-header p {
+  font-size: 0.9rem;
+  color: var(--text-muted);
+}
+
+/* Form Tasarımı */
+.auth-form {
+  display: flex;
+  flex-direction: column;
+  gap: 18px;
+}
+
+.form-group {
+  display: flex;
+  flex-direction: column;
+  gap: 6px;
+}
+
+.form-group label {
+  font-size: 0.85rem;
+  font-weight: 600;
+  color: var(--text-muted);
+  display: flex;
+  align-items: center;
+  gap: 8px;
+}
+
+.form-group label i {
+  color: var(--color-primary);
+  font-size: 0.8rem;
+}
+
+.form-group input {
+  width: 100%;
+  background: rgba(6, 8, 19, 0.6);
+  border: 1px solid var(--border-glass);
+  padding: 12px 16px;
+  border-radius: var(--radius-md);
+  color: var(--text-light);
+  font-family: var(--font-main);
+  font-size: 0.95rem;
+  transition: var(--transition-smooth);
+}
+
+.form-group input:focus {
+  outline: none;
+  border-color: var(--color-primary);
+  box-shadow: 0 0 10px rgba(6, 182, 212, 0.15);
+  background: rgba(6, 8, 19, 0.8);
+}
+
+.password-wrapper {
+  position: relative;
+  display: flex;
+  width: 100%;
+}
+
+.password-wrapper input {
+  padding-right: 48px !important;
+}
+
+.password-toggle-btn {
+  position: absolute;
+  right: 16px;
+  top: 50%;
+  transform: translateY(-50%);
+  background: transparent;
+  border: none;
+  color: var(--text-muted);
+  cursor: pointer;
+  font-size: 1.05rem;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  transition: var(--transition-fast);
+  z-index: 5;
+  padding: 4px;
+}
+
+.password-toggle-btn:hover {
+  color: var(--color-primary);
+  transform: translateY(-50%) scale(1.1);
+}
+
+.auth-footer {
+  text-align: center;
+  margin-top: 20px;
+  font-size: 0.88rem;
+  color: var(--text-muted);
+}
+
+.auth-footer a {
+  color: var(--color-primary);
+  text-decoration: none;
+  font-weight: 600;
+  transition: var(--transition-fast);
+}
+
+.auth-footer a:hover {
+  text-decoration: underline;
+  color: var(--color-accent);
+}
+
+/* Butonlar */
+.btn {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 10px;
+  padding: 12px 24px;
+  border-radius: var(--radius-md);
+  font-size: 0.95rem;
+  font-weight: 600;
+  text-decoration: none;
+  cursor: pointer;
+  transition: var(--transition-smooth);
+  border: none;
+}
+
+.btn-primary {
+  background: linear-gradient(135deg, var(--color-primary), var(--color-accent));
+  color: var(--text-light);
+  box-shadow: 0 4px 15px rgba(6, 182, 212, 0.2);
+}
+
+.btn-primary:hover {
+  transform: translateY(-2px);
+  box-shadow: 0 6px 20px rgba(6, 182, 212, 0.35);
+}
+
+.btn-block {
+  width: 100%;
+}
+
+/* Compact Altyapı Göstergesi */
+.status-card-compact {
+  padding: 12px 20px;
+  border-radius: var(--radius-md);
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  width: 100%;
+  max-width: 440px;
+  font-size: 0.8rem;
+  color: var(--text-muted);
+}
+
+.card-header-compact {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+}
+
+.card-header-compact span {
+  font-weight: 600;
+}
+
+.status-items-compact {
+  display: flex;
+  gap: 12px;
+}
+
+.status-item-compact strong {
+  font-weight: 700;
+}
+
+.status-item-compact .status-wait {
+  color: var(--color-warning);
+}
+
+.status-item-compact .status-ok {
+  color: var(--color-secondary);
+}
+
+.status-item-compact .status-err {
+  color: var(--color-danger);
+}
+
+/* --- 7. Dashboard Screen --- */
+.dashboard-section {
+  display: flex;
+  flex-direction: column;
+  gap: 25px;
+  animation: fadeIn 0.4s ease-in-out;
+}
+
+/* Dashboard Banner */
+.dashboard-banner {
+  padding: 25px 30px;
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+}
+
+.welcome-banner-title {
+  font-size: 2rem;
+  font-weight: 800;
+  letter-spacing: -1px;
+}
+
+.banner-subtitle {
+  font-size: 0.95rem;
+  color: var(--text-muted);
+  margin-top: 4px;
+}
+
+.banner-badge {
+  background: rgba(16, 185, 129, 0.08);
+  border: 1px solid rgba(16, 185, 129, 0.2);
+  padding: 6px 14px;
+  border-radius: var(--radius-full);
+}
+
+.banner-badge .badge-text {
+  font-size: 0.8rem;
+  font-weight: 600;
+  color: var(--color-secondary);
+}
+
+/* Finansal Grid Kartları */
+.financial-grid {
+  display: grid;
+  grid-template-columns: repeat(4, 1fr);
+  gap: 20px;
+}
+
+.fin-card {
+  padding: 24px;
+  display: flex;
+  flex-direction: column;
+  gap: 12px;
+}
+
+.fin-card-header {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+}
+
+.fin-card-title {
+  font-size: 0.88rem;
+  font-weight: 600;
+  color: var(--text-muted);
+}
+
+.fin-icon {
+  width: 34px;
+  height: 34px;
+  border-radius: 50%;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  font-size: 0.9rem;
+}
+
+.balance-icon {
+  background: rgba(6, 182, 212, 0.1);
+  color: var(--color-primary);
+}
+
+.income-icon {
+  background: rgba(16, 185, 129, 0.1);
+  color: var(--color-secondary);
+}
+
+.expense-icon {
+  background: rgba(244, 63, 94, 0.1);
+  color: var(--color-danger);
+}
+
+.savings-icon {
+  background: rgba(99, 102, 241, 0.1);
+  color: var(--color-accent);
+}
+
+.fin-card-value {
+  font-size: 1.85rem;
+  font-weight: 800;
+  letter-spacing: -0.5px;
+  color: var(--text-light);
+}
+
+.fin-card-footer {
+  font-size: 0.8rem;
+  font-weight: 500;
+}
+
+.text-success {
+  color: var(--color-secondary);
+  display: flex;
+  align-items: center;
+  gap: 6px;
+}
+
+.dashboard-notice {
+  padding: 25px;
+}
+
+.dashboard-notice h3 {
+  font-size: 1.15rem;
+  font-weight: 700;
+  margin-bottom: 8px;
+  display: flex;
+  align-items: center;
+  gap: 10px;
+}
+
+.dashboard-notice h3 i {
+  color: var(--color-primary);
+}
+
+.dashboard-notice p {
+  font-size: 0.9rem;
+  color: var(--text-muted);
+}
+
+/* --- 8. Notification Toast System --- */
+.toast-container {
+  position: fixed;
+  top: 24px;
+  right: 24px;
+  display: flex;
+  flex-direction: column;
+  gap: 10px;
+  z-index: 1000;
+}
+
+.toast {
+  padding: 14px 20px;
+  border-radius: var(--radius-md);
+  background: #111827;
+  border: 1px solid rgba(255, 255, 255, 0.08);
+  box-shadow: 0 10px 25px -5px rgba(0, 0, 0, 0.5);
+  font-size: 0.9rem;
+  font-weight: 600;
+  color: #f9fafb;
+  display: flex;
+  align-items: center;
+  gap: 12px;
+  min-width: 280px;
+  max-width: 380px;
+  animation: slideIn 0.3s cubic-bezier(0.16, 1, 0.3, 1);
+  transition: var(--transition-smooth);
+}
+
+.toast.success {
+  border-left: 4px solid var(--color-secondary);
+}
+
+.toast.error {
+  border-left: 4px solid var(--color-danger);
+}
+
+.toast.info {
+  border-left: 4px solid var(--color-primary);
+}
+
+.toast-success-icon {
+  color: var(--color-secondary);
+}
+
+.toast-error-icon {
+  color: var(--color-danger);
+}
+
+.toast-info-icon {
+  color: var(--color-primary);
+}
+
+@keyframes slideIn {
+  from {
+    transform: translateX(100%) translateY(-20px);
+    opacity: 0;
+  }
+
+  to {
+    transform: translateX(0) translateY(0);
+    opacity: 1;
+  }
+}
+
+@keyframes fadeIn {
+  from {
+    opacity: 0;
+    transform: translateY(10px);
+  }
+
+  to {
+    opacity: 1;
+    transform: translateY(0);
+  }
+}
+
+/* --- 9. Footer --- */
+.app-footer {
+  text-align: center;
+  padding: 30px 20px;
+  border-top: 1px solid var(--border-glass);
+  background: rgba(6, 8, 19, 0.8);
+  margin-top: 60px;
+  font-size: 0.8rem;
+  color: var(--text-dim);
+}
+
+/* ==========================================================================
+   Gelir/Gider Formu & İşlem Listesi Stilleri
+   ========================================================================== */
+.dashboard-body-grid {
+  display: grid;
+  grid-template-columns: 1fr 1.3fr;
+  gap: 24px;
+  margin-top: 24px;
+}
+
+.dashboard-col-form,
+.dashboard-col-history {
+  padding: 28px;
+}
+
+.col-header {
+  margin-bottom: 24px;
+}
+
+.col-header h3,
+.col-header-list h3 {
+  font-size: 1.2rem;
+  font-weight: 700;
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  color: var(--text-light);
+}
+
+.col-header p {
+  font-size: 0.82rem;
+  color: var(--text-muted);
+  margin-top: 4px;
+}
+
+.col-header-list {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  margin-bottom: 24px;
+}
+
+.tx-counter-badge {
+  font-size: 0.72rem;
+  background: rgba(99, 102, 241, 0.1);
+  border: 1px solid rgba(99, 102, 241, 0.2);
+  padding: 4px 10px;
+  border-radius: var(--radius-full);
+  color: #818cf8;
+  font-weight: 700;
+}
+
+/* Form Satır ve Seçicileri */
+.form-row-2 {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 16px;
+}
+
+.transaction-form {
+  display: flex;
+  flex-direction: column;
+  gap: 16px;
+}
+
+.form-group select {
+  width: 100%;
+  background: rgba(6, 8, 19, 0.6);
+  border: 1px solid var(--border-glass);
+  padding: 12px 16px;
+  border-radius: var(--radius-md);
+  color: var(--text-light);
+  font-family: var(--font-main);
+  font-size: 0.95rem;
+  transition: var(--transition-smooth);
+  cursor: pointer;
+  appearance: none;
+  -webkit-appearance: none;
+  background-image: url("data:image/svg+xml;charset=UTF-8,%3csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='%239ca3af' stroke-width='2' stroke-linecap='round' stroke-linejoin='round'%3e%3cpolyline points='6 9 12 15 18 9'%3e%3c/polyline%3e%3c/svg%3e");
+  background-repeat: no-repeat;
+  background-position: right 14px center;
+  background-size: 16px;
+}
+
+.form-group select:focus {
+  outline: none;
+  border-color: var(--color-primary);
+  box-shadow: 0 0 10px rgba(6, 182, 212, 0.15);
+  background: rgba(6, 8, 19, 0.8);
+}
+
+.form-group select option {
+  background-color: #0d1527;
+  color: var(--text-light);
+}
+
+/* İşlem Listesi */
+.transaction-list-wrapper {
+  display: flex;
+  flex-direction: column;
+  gap: 12px;
+  max-height: 480px;
+  overflow-y: auto;
+  padding-right: 4px;
+}
+
+.transaction-list-wrapper::-webkit-scrollbar {
+  width: 5px;
+}
+
+.transaction-list-wrapper::-webkit-scrollbar-track {
+  background: transparent;
+}
+
+.transaction-list-wrapper::-webkit-scrollbar-thumb {
+  background: rgba(255, 255, 255, 0.08);
+  border-radius: var(--radius-full);
+}
+
+.transaction-list-wrapper::-webkit-scrollbar-thumb:hover {
+  background: rgba(255, 255, 255, 0.15);
+}
+
+.empty-state-notice {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  padding: 50px 20px;
+  text-align: center;
+  color: var(--text-dim);
+  gap: 14px;
+}
+
+.empty-state-notice .empty-icon {
+  font-size: 2.2rem;
+  opacity: 0.3;
+  color: var(--text-muted);
+}
+
+.empty-state-notice p {
+  font-size: 0.88rem;
+  max-width: 250px;
+  line-height: 1.5;
+}
+
+/* İşlem Satırı Kartı */
+.tx-item {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  padding: 12px 16px;
+  border-radius: var(--radius-md);
+  background: rgba(255, 255, 255, 0.01);
+  border: 1px solid var(--border-glass);
+  transition: var(--transition-smooth);
+}
+
+.tx-item:hover {
+  background: var(--bg-card-hover);
+  border-color: rgba(255, 255, 255, 0.12);
+  transform: translateY(-1px);
+}
+
+.tx-item-left {
+  display: flex;
+  align-items: center;
+  gap: 14px;
+}
+
+.tx-cat-icon-box {
+  width: 38px;
+  height: 38px;
+  border-radius: 50%;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  font-size: 0.95rem;
+  box-shadow: 0 4px 10px rgba(0, 0, 0, 0.15);
+}
+
+/* Kategori Bazlı İkon Renkleri */
+.cat-Market {
+  background: rgba(245, 158, 11, 0.08);
+  color: var(--color-warning);
+}
+
+.cat-Fatura {
+  background: rgba(99, 102, 241, 0.08);
+  color: #818cf8;
+}
+
+.cat-Maaş {
+  background: rgba(16, 185, 129, 0.08);
+  color: var(--color-secondary);
+}
+
+.cat-Eğitim {
+  background: rgba(6, 182, 212, 0.08);
+  color: var(--color-primary);
+}
+
+.cat-Eğlence {
+  background: rgba(236, 72, 153, 0.08);
+  color: #ec4899;
+}
+
+.cat-Ulaşım {
+  background: rgba(14, 165, 233, 0.08);
+  color: #38bdf8;
+}
+
+.cat-Yatırım {
+  background: rgba(139, 92, 246, 0.08);
+  color: #a78bfa;
+}
+
+.cat-Diğer {
+  background: rgba(107, 114, 128, 0.08);
+  color: var(--text-muted);
+}
+
+.tx-details {
+  display: flex;
+  flex-direction: column;
+}
+
+.tx-title {
+  font-size: 0.9rem;
+  font-weight: 600;
+  color: var(--text-light);
+}
+
+.tx-desc {
+  font-size: 0.78rem;
+  color: var(--text-muted);
+  margin-top: 1px;
+}
+
+.tx-date-sub {
+  font-size: 0.7rem;
+  color: var(--text-dim);
+  margin-top: 2px;
+}
+
+.tx-item-right {
+  display: flex;
+  align-items: center;
+  gap: 14px;
+}
+
+.tx-amount-text {
+  font-size: 1rem;
+  font-weight: 700;
+  letter-spacing: -0.3px;
+}
+
+.tx-amount-text.income {
+  color: var(--color-secondary);
+}
+
+.tx-amount-text.expense {
+  color: var(--color-danger);
+}
+
+.btn-delete-tx {
+  background: transparent;
+  border: none;
+  color: var(--text-dim);
+  cursor: pointer;
+  padding: 6px;
+  border-radius: var(--radius-md);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  font-size: 0.9rem;
+  transition: var(--transition-fast);
+}
+
+.btn-delete-tx:hover {
+  color: var(--color-danger);
+  background: rgba(244, 63, 94, 0.1);
+  transform: scale(1.08);
+}
+
+/* ==========================================================================
+   Grafik Alanı (Charts Grid) & Finansal Tavsiyeler (Suggestions)
+   ========================================================================== */
+.dashboard-charts-grid {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 24px;
+  margin-top: 24px;
+}
+
+.chart-card {
+  padding: 24px;
+  display: flex;
+  flex-direction: column;
+  gap: 20px;
+}
+
+.chart-header {
+  margin-bottom: 8px;
+}
+
+.chart-header h3 {
+  font-size: 1.15rem;
+  font-weight: 700;
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  color: var(--text-light);
+}
+
+.chart-header p {
+  font-size: 0.82rem;
+  color: var(--text-muted);
+  margin-top: 4px;
+}
+
+.chart-container {
+  position: relative;
+  height: 280px;
+  width: 100%;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+}
+
+/* Finansal Tavsiyeler Paneli */
+.dashboard-suggestions-panel {
+  padding: 28px;
+  margin-top: 24px;
+  display: flex;
+  flex-direction: column;
+  gap: 20px;
+}
+
+.suggestions-header h3 {
+  font-size: 1.2rem;
+  font-weight: 700;
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  color: var(--text-light);
+}
+
+.suggestions-header p {
+  font-size: 0.82rem;
+  color: var(--text-muted);
+  margin-top: 4px;
+}
+
+.suggestions-list {
+  display: flex;
+  flex-direction: column;
+  gap: 12px;
+}
+
+/* Tavsiye Kartları (Soft Renkli Parlamalar) */
+.suggestion-card {
+  display: flex;
+  align-items: flex-start;
+  gap: 16px;
+  padding: 16px 20px;
+  border-radius: var(--radius-md);
+  border: 1px solid var(--border-glass);
+  animation: fadeIn 0.3s ease-in-out;
+}
+
+.suggestion-card-icon {
+  font-size: 1.3rem;
+  margin-top: 2px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+}
+
+.suggestion-card-content {
+  font-size: 0.88rem;
+  font-weight: 500;
+  line-height: 1.5;
+  color: var(--text-light);
+}
+
+/* Öneri Tipleri */
+.suggestion-card.warning {
+  background: rgba(244, 63, 94, 0.04);
+  border-color: rgba(244, 63, 94, 0.18);
+}
+
+.suggestion-card.warning .suggestion-card-icon {
+  color: var(--color-danger);
+}
+
+.suggestion-card.success {
+  background: rgba(16, 185, 129, 0.04);
+  border-color: rgba(16, 185, 129, 0.18);
+}
+
+.suggestion-card.success .suggestion-card-icon {
+  color: var(--color-secondary);
+}
+
+.suggestion-card.info {
+  background: rgba(6, 182, 212, 0.04);
+  border-color: rgba(6, 182, 212, 0.18);
+}
+
+.suggestion-card.info .suggestion-card-icon {
+  color: var(--color-primary);
+}
+
+/* --- 10. Responsive Düzenlemeler --- */
+@media (max-width: 1024px) {
+  .financial-grid {
+    grid-template-columns: repeat(2, 1fr);
+  }
+}
+
+@media (max-width: 768px) {
+  .app-header {
+    padding: 15px 5%;
+  }
+
+  .financial-grid {
+    grid-template-columns: 1fr;
+    gap: 15px;
+  }
+
+  .dashboard-body-grid {
+    grid-template-columns: 1fr;
+    gap: 20px;
+  }
+
+  .dashboard-charts-grid {
+    grid-template-columns: 1fr;
+    gap: 20px;
+  }
+
+  .welcome-banner-title {
+    font-size: 1.6rem;
+  }
+
+  .dashboard-banner {
+    flex-direction: column;
+    align-items: flex-start;
+    gap: 15px;
+  }
+
+  .banner-badge {
+    align-self: flex-start;
+  }
+}
+
+/* ==========================================================================
+   Sekme Yonetimi ve Modern Yatirim Arayuzu Stilleri
+   ========================================================================== */
+
+/* Sekme Değiştirici (Tab Switcher) */
+.dashboard-tabs {
+  display: flex;
+  gap: 12px;
+  margin-top: 15px;
+  border-bottom: 1px solid var(--border-glass);
+  padding-bottom: 12px;
+  margin-bottom: 5px;
+}
+
+.tab-btn {
+  background: transparent;
+  border: 1px solid transparent;
+  padding: 10px 22px;
+  font-family: var(--font-main);
+  font-weight: 600;
+  font-size: 0.95rem;
+  color: var(--text-muted);
+  cursor: pointer;
+  border-radius: var(--radius-md);
+  transition: var(--transition-smooth);
+  display: flex;
+  align-items: center;
+  gap: 8px;
+}
+
+.tab-btn:hover {
+  color: var(--text-light);
+  background: rgba(255, 255, 255, 0.03);
+}
+
+.tab-btn.active {
+  color: var(--color-primary);
+  background: rgba(6, 182, 212, 0.08);
+  border-color: rgba(6, 182, 212, 0.15);
+  box-shadow: 0 0 15px rgba(6, 182, 212, 0.1);
+}
+
+/* Sekme Görünüm Toggler */
+.dashboard-tab-content.hidden {
+  display: none !important;
+}
+
+/* Kar/Zarar Kartı Özel Stilleri */
+.fin-card.profit-loss {
+  transition: var(--transition-smooth);
+}
+
+.fin-card.profit-loss.positive {
+  border-color: rgba(16, 185, 129, 0.25);
+  box-shadow: 0 10px 30px -10px rgba(16, 185, 129, 0.15);
+}
+
+.fin-card.profit-loss.negative {
+  border-color: rgba(244, 63, 94, 0.25);
+  box-shadow: 0 10px 30px -10px rgba(244, 63, 94, 0.15);
+}
+
+/* Modern Yatırım Kartları */
+.investment-card {
+  display: flex;
+  flex-direction: column;
+  gap: 14px;
+  padding: 18px 22px;
+  border-radius: var(--radius-lg);
+  background: rgba(255, 255, 255, 0.01);
+  border: 1px solid var(--border-glass);
+  transition: var(--transition-smooth);
+  position: relative;
+  box-shadow: 0 4px 20px rgba(0, 0, 0, 0.2);
+}
+
+.investment-card:hover {
+  background: var(--bg-card-hover);
+  border-color: rgba(255, 255, 255, 0.12);
+  transform: translateY(-3px);
+  box-shadow: 0 12px 25px -5px rgba(0, 0, 0, 0.4), 0 0 15px rgba(255, 255, 255, 0.02);
+}
+
+.inv-card-header {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  border-bottom: 1px solid rgba(255, 255, 255, 0.05);
+  padding-bottom: 10px;
+}
+
+.inv-title-box {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+}
+
+.inv-icon-box {
+  width: 36px;
+  height: 36px;
+  border-radius: 50%;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  font-size: 0.95rem;
+  box-shadow: 0 4px 10px rgba(0, 0, 0, 0.15);
+}
+
+/* Yatırım İkon Renkleri */
+.inv-Altın {
+  background: rgba(245, 158, 11, 0.08);
+  color: var(--color-warning);
+}
+
+.inv-Dolar {
+  background: rgba(16, 185, 129, 0.08);
+  color: var(--color-secondary);
+}
+
+.inv-Euro {
+  background: rgba(99, 102, 241, 0.08);
+  color: #818cf8;
+}
+
+.inv-Hisse {
+  background: rgba(244, 63, 94, 0.08);
+  color: var(--color-danger);
+}
+
+.inv-details {
+  display: flex;
+  flex-direction: column;
+}
+
+.inv-name {
+  font-size: 0.95rem;
+  font-weight: 700;
+  color: var(--text-light);
+}
+
+.inv-type-badge {
+  font-size: 0.68rem;
+  font-weight: 700;
+  color: var(--text-muted);
+  margin-top: 1px;
+}
+
+.inv-action-box {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+}
+
+.inv-body {
+  display: flex;
+  flex-direction: column;
+  gap: 8px;
+}
+
+.inv-val-row {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  font-size: 0.82rem;
+  color: var(--text-muted);
+}
+
+.inv-val-highlight {
+  font-size: 1.25rem;
+  font-weight: 800;
+  color: var(--text-light);
+  letter-spacing: -0.5px;
+}
+
+.inv-profit-badge {
+  font-size: 0.78rem;
+  font-weight: 700;
+  padding: 4px 10px;
+  border-radius: var(--radius-md);
+  display: flex;
+  align-items: center;
+  gap: 6px;
+  box-shadow: 0 4px 10px rgba(0, 0, 0, 0.1);
+}
+
+.profit-positive {
+  background: rgba(16, 185, 129, 0.08);
+  color: var(--color-secondary);
+  border: 1px solid rgba(16, 185, 129, 0.15);
+  box-shadow: 0 0 10px rgba(16, 185, 129, 0.05);
+}
+
+.profit-negative {
+  background: rgba(244, 63, 94, 0.08);
+  color: var(--color-danger);
+  border: 1px solid rgba(244, 63, 94, 0.15);
+  box-shadow: 0 0 10px rgba(244, 63, 94, 0.05);
+}
+
+.profit-zero {
+  background: rgba(255, 255, 255, 0.05);
+  color: var(--text-muted);
+  border: 1px solid var(--border-glass);
+}
+
+/* ==========================================================================
+   Kullanıcı Deneyimi (UX) & Görsel İyileştirmeler
+   ========================================================================== */
+
+/* Modern Koyu Scrollbar */
+::-webkit-scrollbar {
+  width: 6px;
+  height: 6px;
+}
+
+::-webkit-scrollbar-track {
+  background: transparent;
+}
+
+::-webkit-scrollbar-thumb {
+  background: rgba(255, 255, 255, 0.08);
+  border-radius: 10px;
+  transition: var(--transition-smooth);
+}
+
+::-webkit-scrollbar-thumb:hover {
+  background: rgba(6, 182, 212, 0.3);
+}
+
+/* Tam Ekran Loader (Yükleme Ekranı) */
+#app-loader {
+  position: fixed;
+  top: 0;
+  left: 0;
+  width: 100%;
+  height: 100%;
+  background: rgba(10, 10, 12, 0.88);
+  backdrop-filter: blur(15px);
+  -webkit-backdrop-filter: blur(15px);
+  z-index: 99999;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  transition: opacity 0.5s cubic-bezier(0.16, 1, 0.3, 1), visibility 0.5s;
+}
+
+#app-loader.fade-out {
+  opacity: 0;
+  visibility: hidden;
+  pointer-events: none;
+}
+
+.loader-content {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 20px;
+  text-align: center;
+}
+
+.loader-logo {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+  margin-bottom: 5px;
+}
+
+.loader-logo .logo-icon {
+  width: 50px;
+  height: 50px;
+  background: rgba(6, 182, 212, 0.1);
+  border-radius: 50%;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  font-size: 1.4rem;
+  color: var(--color-primary);
+  border: 1px solid rgba(6, 182, 212, 0.2);
+  box-shadow: 0 0 20px rgba(6, 182, 212, 0.2);
+  animation: pulseGlow 2s infinite ease-in-out;
+}
+
+.loader-logo .logo-text {
+  font-size: 2rem;
+  font-weight: 800;
+  color: var(--text-light);
+  letter-spacing: -0.5px;
+}
+
+.loader-spinner {
+  width: 40px;
+  height: 40px;
+  border: 3px solid rgba(255, 255, 255, 0.05);
+  border-top: 3px solid var(--color-primary);
+  border-radius: 50%;
+  animation: spin 1s linear infinite;
+  box-shadow: 0 0 10px rgba(6, 182, 212, 0.15);
+}
+
+.loader-text {
+  font-family: var(--font-main);
+  font-size: 0.9rem;
+  color: var(--text-muted);
+  font-weight: 500;
+  letter-spacing: 0.5px;
+}
+
+@keyframes pulseGlow {
+
+  0%,
+  100% {
+    transform: scale(1);
+    box-shadow: 0 0 20px rgba(6, 182, 212, 0.2);
+  }
+
+  50% {
+    transform: scale(1.05);
+    box-shadow: 0 0 35px rgba(6, 182, 212, 0.4);
+  }
+}
+
+@keyframes spin {
+  0% {
+    transform: rotate(0deg);
+  }
+
+  100% {
+    transform: rotate(360deg);
+  }
+}
+
+/* Giriş/Kayıt Ekranı Logo Kutusu */
+.auth-logo-box {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: 10px;
+  margin-bottom: 25px;
+  margin-top: 5px;
+}
+
+.auth-logo-box .logo-icon {
+  width: 40px;
+  height: 40px;
+  background: rgba(6, 182, 212, 0.08);
+  border-radius: 50%;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  font-size: 1.1rem;
+  color: var(--color-primary);
+  border: 1px solid rgba(6, 182, 212, 0.15);
+  box-shadow: 0 4px 12px rgba(0, 0, 0, 0.15);
+}
+
+.auth-logo-box .logo-text {
+  font-size: 1.6rem;
+  font-weight: 800;
+  color: var(--text-light);
+  letter-spacing: -0.5px;
+}
+
+/* Akıcı Ekran Geçiş Animasyonları */
+@keyframes fadeInUp {
+  from {
+    opacity: 0;
+    transform: translateY(12px);
+  }
+
+  to {
+    opacity: 1;
+    transform: translateY(0);
+  }
+}
+
+.fade-in-up {
+  animation: fadeInUp 0.45s cubic-bezier(0.16, 1, 0.3, 1) forwards;
+}
+
+/* Kart Mikro-Animasyonları */
+.fin-card,
+.chart-card,
+.dashboard-col-form,
+.dashboard-col-history,
+.status-card-compact {
+  transition: transform var(--transition-smooth), border-color var(--transition-smooth), box-shadow var(--transition-smooth);
+}
+
+.fin-card:hover,
+.chart-card:hover,
+.dashboard-col-form:hover,
+.dashboard-col-history:hover,
+.status-card-compact:hover {
+  transform: translateY(-2px);
+  border-color: rgba(255, 255, 255, 0.12) !important;
+  box-shadow: 0 10px 30px -10px rgba(0, 0, 0, 0.6), 0 0 15px rgba(255, 255, 255, 0.01) !important;
+}
+
+.fin-card.balance:hover {
+  border-color: rgba(6, 182, 212, 0.25) !important;
+  box-shadow: 0 10px 30px -10px rgba(6, 182, 212, 0.15) !important;
+}
+
+.fin-card.savings:hover {
+  border-color: rgba(99, 102, 241, 0.25) !important;
+  box-shadow: 0 10px 30px -10px rgba(99, 102, 241, 0.15) !important;
+}
+
+/* Form Alanları Odaklanma Efektleri */
+.transaction-form input:focus,
+.transaction-form select:focus,
+.auth-form input:focus,
+.auth-form select:focus {
+  border-color: rgba(6, 182, 212, 0.4) !important;
+  box-shadow: 0 0 0 3px rgba(6, 182, 212, 0.08) !important;
+  outline: none;
+}
+
+/* Mobil Ekranlar İçin Ekstra Uyumlandırma */
+@media (max-width: 768px) {
+  .financial-grid {
+    grid-template-columns: 1fr !important;
+    gap: 12px;
+  }
+
+  .dashboard-body-grid {
+    grid-template-columns: 1fr !important;
+    gap: 16px;
+  }
+
+  .dashboard-charts-grid {
+    grid-template-columns: 1fr !important;
+    gap: 16px;
+  }
+
+  .dashboard-tabs {
+    overflow-x: auto;
+    white-space: nowrap;
+    padding-bottom: 6px;
+    margin-bottom: 12px;
+    -webkit-overflow-scrolling: touch;
+  }
+
+  .tab-btn {
+    padding: 8px 16px;
+    font-size: 0.88rem;
+  }
+
+  .empty-state-notice {
+    padding: 30px 15px !important;
+  }
+
+  /* Mobil Uyumlu Finans Özeti Şeridi */
+  .today-summary-bar {
+    flex-direction: column;
+    align-items: flex-start;
+    gap: 12px;
+    padding: 16px 20px;
+  }
+
+  .summary-bar-metrics {
+    flex-direction: column;
+    align-items: flex-start;
+    gap: 10px;
+    width: 100%;
+  }
+
+  .summary-metric {
+    width: 100%;
+    justify-content: space-between;
+  }
+}
+
+/* ==========================================================================
+   Son Profesyonel Arayüz & Görsel Dokunuş Stilleri
+   ========================================================================== */
+
+/* Header Date-Time & Dynamic Time */
+.header-date-time {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  background: rgba(255, 255, 255, 0.03);
+  border: 1px solid var(--border-glass);
+  padding: 6px 14px;
+  border-radius: var(--radius-full);
+  font-size: 0.8rem;
+  color: var(--text-muted);
+  font-weight: 600;
+  font-family: var(--font-main);
+  transition: var(--transition-fast);
+}
+
+.header-date-time:hover {
+  background: rgba(255, 255, 255, 0.06);
+  border-color: rgba(255, 255, 255, 0.15);
+}
+
+.header-date-time i {
+  color: var(--color-primary);
+  font-size: 0.85rem;
+}
+
+/* Bugünkü Finans Özeti Şeridi */
+.today-summary-bar {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  padding: 16px 28px;
+  border-radius: var(--radius-lg);
+  margin-top: -5px;
+  margin-bottom: 5px;
+  background: rgba(255, 255, 255, 0.015);
+  border: 1px solid var(--border-glass);
+  box-shadow: 0 4px 20px rgba(0, 0, 0, 0.15);
+  animation: fadeIn 0.4s ease-in-out;
+}
+
+.summary-bar-title {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  font-size: 0.95rem;
+  font-weight: 700;
+  color: var(--text-light);
+}
+
+.summary-bar-title i {
+  color: var(--color-primary);
+  font-size: 1.05rem;
+  filter: drop-shadow(0 0 5px rgba(6, 182, 212, 0.5));
+}
+
+.summary-bar-metrics {
+  display: flex;
+  align-items: center;
+  gap: 28px;
+}
+
+.summary-metric {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  font-size: 0.85rem;
+}
+
+.metric-label {
+  color: var(--text-muted);
+  font-weight: 500;
+}
+
+.metric-value {
+  font-weight: 700;
+  font-size: 0.9rem;
+  padding: 2px 10px;
+  border-radius: var(--radius-md);
+  transition: var(--transition-smooth);
+}
+
+.metric-value.positive {
+  background: rgba(16, 185, 129, 0.08);
+  color: var(--color-secondary);
+  border: 1px solid rgba(16, 185, 129, 0.15);
+}
+
+.metric-value.negative {
+  background: rgba(244, 63, 94, 0.08);
+  color: var(--color-danger);
+  border: 1px solid rgba(244, 63, 94, 0.15);
+}
+
+.metric-value.neutral {
+  background: rgba(255, 255, 255, 0.05);
+  color: var(--text-light);
+  border: 1px solid var(--border-glass);
+}
+
+/* Tavsiye Kartları Modern Neon Parlamalar */
+.suggestion-card {
+  transition: transform var(--transition-smooth), border-color var(--transition-smooth), box-shadow var(--transition-smooth) !important;
+}
+
+.suggestion-card:hover {
+  transform: translateY(-2px) scale(1.008);
+}
+
+.suggestion-card.success {
+  box-shadow: inset 0 0 10px rgba(16, 185, 129, 0.01), 0 4px 15px rgba(0, 0, 0, 0.15);
+}
+
+.suggestion-card.success:hover {
+  border-color: rgba(16, 185, 129, 0.35) !important;
+  box-shadow: inset 0 0 12px rgba(16, 185, 129, 0.05), 0 8px 25px rgba(16, 185, 129, 0.08) !important;
+}
+
+.suggestion-card.warning {
+  box-shadow: inset 0 0 10px rgba(244, 63, 94, 0.01), 0 4px 15px rgba(0, 0, 0, 0.15);
+}
+
+.suggestion-card.warning:hover {
+  border-color: rgba(244, 63, 94, 0.35) !important;
+  box-shadow: inset 0 0 12px rgba(244, 63, 94, 0.05), 0 8px 25px rgba(244, 63, 94, 0.08) !important;
+}
+
+.suggestion-card.info {
+  box-shadow: inset 0 0 10px rgba(6, 182, 212, 0.01), 0 4px 15px rgba(0, 0, 0, 0.15);
+}
+
+.suggestion-card.info:hover {
+  border-color: rgba(6, 182, 212, 0.35) !important;
+  box-shadow: inset 0 0 12px rgba(6, 182, 212, 0.05), 0 8px 25px rgba(6, 182, 212, 0.08) !important;
+}
+
+/* Genel Dashboard Boşluk İnce Ayarı */
+.dashboard-section {
+  gap: 20px !important;
+}
+
+.app-header {
+  box-shadow: 0 4px 30px rgba(0, 0, 0, 0.25);
+  background: rgba(10, 12, 22, 0.7) !important;
+}
+
+/* ==========================================================================
+   FinTrack Gelişmiş Analizler ve Raporlama Görünümü Stilleri
+   ========================================================================== */
+
+.filter-grid {
+  display: grid;
+  grid-template-columns: repeat(4, 1fr);
+  gap: 16px;
+  align-items: end;
+}
+
+@media (max-width: 900px) {
+  .filter-grid {
+    grid-template-columns: repeat(2, 1fr);
+  }
+}
+
+@media (max-width: 600px) {
+  .filter-grid {
+    grid-template-columns: 1fr;
+  }
+}
+
+/* Analizler Ekranı Özet Kartları Özelleştirmeleri */
+#monthly-savings-status {
+  font-size: 0.8rem;
+  font-weight: 600;
+  display: flex;
+  align-items: center;
+  gap: 6px;
+  margin-top: 4px;
+}
+
+.savings-status-good {
+  color: var(--color-secondary) !important;
+}
+
+.savings-status-warning {
+  color: var(--color-warning) !important;
+}
+
+.savings-status-danger {
+  color: var(--color-danger) !important;
+}
+
+/* Gelişmiş Tablo Görünümü */
+.analysis-table-wrapper {
+  width: 100%;
+  border-radius: var(--radius-md);
+  border: 1px solid var(--border-glass);
+  overflow: hidden;
+}
+
+.analysis-table {
+  width: 100%;
+  border-collapse: collapse;
+  text-align: left;
+  background: rgba(15, 22, 42, 0.3);
+  font-size: 0.92rem;
+}
+
+.analysis-table th {
+  background: rgba(6, 8, 19, 0.45);
+  color: var(--text-muted);
+  font-weight: 700;
+  padding: 14px 18px;
+  border-bottom: 2px solid var(--border-glass);
+  font-size: 0.82rem;
+  text-transform: uppercase;
+  letter-spacing: 0.5px;
+}
+
+.analysis-table td {
+  padding: 14px 18px;
+  border-bottom: 1px solid var(--border-glass);
+  color: var(--text-light);
+  vertical-align: middle;
+}
+
+.analysis-table tr:last-child td {
+  border-bottom: none;
+}
+
+.analysis-table tr {
+  transition: var(--transition-fast);
+}
+
+.analysis-table tr:hover td {
+  background: rgba(255, 255, 255, 0.025);
+  color: #ffffff;
+}
+
+/* Tablo Rozetleri */
+.badge-type {
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+  font-size: 0.75rem;
+  font-weight: 700;
+  padding: 4px 10px;
+  border-radius: var(--radius-full);
+}
+
+.badge-type-income {
+  background: rgba(16, 185, 129, 0.08);
+  color: var(--color-secondary);
+  border: 1px solid rgba(16, 185, 129, 0.15);
+}
+
+.badge-type-expense {
+  background: rgba(244, 63, 94, 0.08);
+  color: var(--color-danger);
+  border: 1px solid rgba(244, 63, 94, 0.15);
+}
+
+.table-category-tag {
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+  font-size: 0.82rem;
+  font-weight: 600;
+  color: var(--text-light);
+}
+
+.table-category-tag i {
+  color: var(--color-primary);
+  font-size: 0.8rem;
+}
+
+.table-amount {
+  font-weight: 700;
+  font-size: 0.95rem;
+}
+
+.table-amount.income {
+  color: var(--color-secondary);
+}
+
+.table-amount.expense {
+  color: var(--text-light);
+}
+
+/* Buton Yükleniyor Durumu */
+.btn:disabled {
+  opacity: 0.6;
+  cursor: not-allowed;
+}
+
+/* Grafik Kutusu Geliştirmesi */
+.chart-container {
+  position: relative;
+  height: 280px;
+  width: 100%;
+}
+
+/* ==========================================================================
+   FinTrack Dark/Light Mode Tema ve Ayarlar Görünümü Stilleri
+   ========================================================================== */
+
+/* Pürüzsüz Tema Geçişleri */
+body {
+  transition: background-color 0.4s ease, color 0.4s ease;
+}
+
+.settings-card,
+.fin-card,
+.analysis-controls-card,
+.chart-card,
+.analysis-table-card,
+.suggestion-card,
+.investment-card,
+.transaction-list-wrapper,
+.compact-status-card {
+  transition: background-color 0.4s ease, border-color 0.4s ease, color 0.4s ease, box-shadow 0.4s ease;
+}
+
+/* Açık Tema Değişkenleri ve Seçiciler */
+body.light-theme {
+  --bg-main: #f1f5f9;
+  --bg-card: rgba(255, 255, 255, 0.75);
+  --bg-card-hover: rgba(255, 255, 255, 0.95);
+  --border-glass: rgba(0, 0, 0, 0.08);
+  --border-glass-active: rgba(0, 0, 0, 0.16);
+  --text-light: #0f172a;
+  --text-muted: #475569;
+  --text-dim: #94a3b8;
+  --shadow-deep: 0 10px 30px -10px rgba(0, 0, 0, 0.08);
+}
+
+body.light-theme input,
+body.light-theme select,
+body.light-theme textarea {
+  background: rgba(0, 0, 0, 0.03) !important;
+  border-color: rgba(0, 0, 0, 0.08) !important;
+  color: #0f172a !important;
+}
+
+body.light-theme input:focus,
+body.light-theme select:focus,
+body.light-theme textarea:focus {
+  background: #ffffff !important;
+  border-color: var(--color-primary) !important;
+  box-shadow: 0 0 0 3px rgba(6, 182, 212, 0.15) !important;
+}
+
+body.light-theme select option {
+  background: #ffffff !important;
+  color: #0f172a !important;
+}
+
+body.light-theme .app-header {
+  background: rgba(255, 255, 255, 0.8) !important;
+  border-bottom: 1px solid rgba(0, 0, 0, 0.06);
+}
+
+body.light-theme .fin-card-footer.text-muted,
+body.light-theme .text-muted,
+body.light-theme .suggestions-tip p {
+  color: #475569 !important;
+}
+
+body.light-theme .dashboard-tabs {
+  background: rgba(0, 0, 0, 0.03);
+  border: 1px solid rgba(0, 0, 0, 0.05);
+}
+
+body.light-theme .tab-btn:not(.active) {
+  color: #475569;
+}
+
+body.light-theme .tab-btn:not(.active):hover {
+  background: rgba(0, 0, 0, 0.04);
+}
+
+body.light-theme .analysis-table {
+  background: rgba(255, 255, 255, 0.4);
+}
+
+body.light-theme .analysis-table th {
+  background: rgba(0, 0, 0, 0.02);
+  color: var(--text-muted);
+}
+
+body.light-theme .analysis-table tr:hover td {
+  background: rgba(0, 0, 0, 0.015);
+  color: #0f172a;
+}
+
+/* Ayarlar Arayüz Grid Yerleşimi */
+.settings-grid {
+  display: grid;
+  grid-template-columns: 1fr 2fr;
+  gap: 24px;
+}
+
+.settings-form-grid {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 16px;
+}
+
+@media (max-width: 900px) {
+  .settings-grid {
+    grid-template-columns: 1fr !important;
+  }
+}
+
+@media (max-width: 600px) {
+  .settings-form-grid {
+    grid-template-columns: 1fr !important;
+  }
+}
+
+.theme-btn {
+  transition: var(--transition-fast) !important;
+}
+
+.theme-btn.active {
+  background: linear-gradient(135deg, var(--color-primary), var(--color-accent)) !important;
+  border-color: transparent !important;
+  color: #ffffff !important;
+  box-shadow: 0 0 15px rgba(99, 102, 241, 0.3) !important;
+}
+
+body.light-theme .theme-btn:not(.active) {
+  color: #0f172a !important;
+}
+
+body.light-theme .theme-btn:not(.active):hover {
+  background: rgba(0, 0, 0, 0.05) !important;
+}
+
+.btn-toggle-eye {
+  transition: var(--transition-fast);
+}
+
+.btn-toggle-eye:hover {
+  color: var(--color-primary) !important;
+}
+
+/* ==========================================================================
+   Akıllı Finansal Öneri ve Sağlık Skoru Paneli Stilleri
+   ========================================================================== */
+
+.suggestions-dashboard-grid {
+  display: grid;
+  grid-template-columns: 1fr 2fr;
+  gap: 24px;
+}
+
+@media (max-width: 900px) {
+  .suggestions-dashboard-grid {
+    grid-template-columns: 1fr !important;
+  }
+}
+
+/* SVG Dairesel Gösterge Çemberi Parlama Efektleri */
+.score-ring-svg {
+  filter: drop-shadow(0 0 8px rgba(6, 182, 212, 0.15));
+}
+
+.ring-progress {
+  transition: stroke-dashoffset 0.8s cubic-bezier(0.4, 0, 0.2, 1), stroke 0.4s ease;
+}
+
+/* Öneri Kartları Tasarımı */
+.suggestion-item {
+  display: flex;
+  align-items: flex-start;
+  gap: 16px;
+  padding: 16px;
+  border-radius: var(--radius-md);
+  background: rgba(255, 255, 255, 0.02);
+  border: 1px solid var(--border-glass);
+  transition: var(--transition-smooth);
+}
+
+.suggestion-item:hover {
+  background: rgba(255, 255, 255, 0.04);
+  transform: translateY(-2px);
+  box-shadow: 0 4px 12px rgba(0, 0, 0, 0.1);
+}
+
+body.light-theme .suggestion-item {
+  background: rgba(0, 0, 0, 0.02);
+}
+
+body.light-theme .suggestion-item:hover {
+  background: rgba(0, 0, 0, 0.03);
+}
+
+.suggestion-icon-wrapper {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  width: 40px;
+  height: 40px;
+  border-radius: 50%;
+  font-size: 1.1rem;
+  flex-shrink: 0;
+}
+
+.suggestion-content {
+  flex: 1;
+}
+
+.suggestion-title {
+  font-weight: 700;
+  font-size: 0.95rem;
+  margin-bottom: 4px;
+}
+
+.suggestion-message {
+  font-size: 0.82rem;
+  line-height: 1.45;
+  color: var(--text-muted);
+}
+
+body.light-theme .suggestion-message {
+  color: #475569;
+}
+
+/* Tip Bazlı Renklendirmeler */
+
+/* Success - Yeşil */
+.suggestion-item.suggestion-success {
+  border-left: 4px solid var(--color-secondary);
+}
+
+.suggestion-success .suggestion-icon-wrapper {
+  background: rgba(16, 185, 129, 0.1);
+  color: var(--color-secondary);
+}
+
+.suggestion-success .suggestion-title {
+  color: var(--color-secondary);
+}
+
+/* Warning - Sarı/Turuncu */
+.suggestion-item.suggestion-warning {
+  border-left: 4px solid var(--color-warning);
+}
+
+.suggestion-warning .suggestion-icon-wrapper {
+  background: rgba(245, 158, 11, 0.1);
+  color: var(--color-warning);
+}
+
+.suggestion-warning .suggestion-title {
+  color: var(--color-warning);
+}
+
+/* Danger - Kırmızı */
+.suggestion-item.suggestion-danger {
+  border-left: 4px solid var(--color-danger);
+}
+
+.suggestion-danger .suggestion-icon-wrapper {
+  background: rgba(244, 63, 94, 0.1);
+  color: var(--color-danger);
+}
+
+.suggestion-danger .suggestion-title {
+  color: var(--color-danger);
+}
+
+/* Info - Mavi */
+.suggestion-item.suggestion-info {
+  border-left: 4px solid var(--color-primary);
+}
+
+.suggestion-info .suggestion-icon-wrapper {
+  background: rgba(6, 182, 212, 0.1);
+  color: var(--color-primary);
+}
+
+.suggestion-info .suggestion-title {
+  color: var(--color-primary);
+}
+
+/* Özel Scroll Bar Tasarımı */
+.suggestions-scroll-container::-webkit-scrollbar {
+  width: 5px;
+}
+
+.suggestions-scroll-container::-webkit-scrollbar-track {
+  background: rgba(255, 255, 255, 0.02);
+  border-radius: var(--radius-full);
+}
+
+.suggestions-scroll-container::-webkit-scrollbar-thumb {
+  background: rgba(255, 255, 255, 0.1);
+  border-radius: var(--radius-full);
+}
+
+.suggestions-scroll-container::-webkit-scrollbar-thumb:hover {
+  background: rgba(255, 255, 255, 0.2);
+}
+
+body.light-theme .suggestions-scroll-container::-webkit-scrollbar-track {
+  background: rgba(0, 0, 0, 0.02);
+}
+
+body.light-theme .suggestions-scroll-container::-webkit-scrollbar-thumb {
+  background: rgba(0, 0, 0, 0.1);
+}
+
+/* ==========================================================================
+   Hedefler ve Başarılar (Goals & Badges) Stilleri
+   ========================================================================== */
+
+/* Badge Kart Genel Yapısı */
+.badge-item {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  text-align: center;
+  background: rgba(255, 255, 255, 0.02);
+  border: 1px solid rgba(255, 255, 255, 0.05);
+  border-radius: var(--radius-md);
+  padding: 16px 10px;
+  transition: var(--transition-smooth);
+  position: relative;
+  overflow: hidden;
+}
+
+.badge-item:hover {
+  transform: translateY(-3px);
+  background: rgba(255, 255, 255, 0.05);
+  border-color: rgba(255, 255, 255, 0.1);
+}
+
+body.light-theme .badge-item {
+  background: rgba(0, 0, 0, 0.02);
+  border-color: rgba(0, 0, 0, 0.05);
+}
+
+body.light-theme .badge-item:hover {
+  background: rgba(0, 0, 0, 0.04);
+}
+
+/* Kilitli Rozet Durumu */
+.badge-locked {
+  opacity: 0.5;
+  filter: grayscale(100%);
+}
+
+.badge-locked:hover {
+  filter: grayscale(80%);
+}
+
+/* İkon Kutusu */
+.badge-icon-box {
+  width: 50px;
+  height: 50px;
+  border-radius: 50%;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  font-size: 1.4rem;
+  margin-bottom: 12px;
+  background: rgba(255, 255, 255, 0.08);
+  color: var(--text-muted);
+  transition: var(--transition-smooth);
+}
+
+.badge-unlocked .badge-icon-box {
+  background: linear-gradient(135deg, #fbbf24, #f59e0b);
+  color: #fff;
+  box-shadow: 0 0 15px rgba(245, 158, 11, 0.4);
+  animation: badgeGlow 2s infinite alternate;
+}
+
+@keyframes badgeGlow {
+  0% {
+    box-shadow: 0 0 10px rgba(245, 158, 11, 0.3);
+  }
+
+  100% {
+    box-shadow: 0 0 20px rgba(245, 158, 11, 0.6);
+  }
+}
+
+.badge-title {
+  font-size: 0.85rem;
+  font-weight: 700;
+  color: var(--text-light);
+  margin-bottom: 4px;
+}
+
+.badge-desc {
+  font-size: 0.72rem;
+  color: var(--text-muted);
+  line-height: 1.3;
+}
+
+/* ==========================================================================
+   Bildirim Sistemi (Notifications) Stilleri
+   ========================================================================== */
+
+.notification-wrapper {
+  position: relative;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  width: 40px;
+  height: 40px;
+  border-radius: 50%;
+  background: rgba(255, 255, 255, 0.05);
+  color: var(--text-light);
+  cursor: pointer;
+  transition: var(--transition-smooth);
+  margin-right: 12px;
+}
+
+.notification-wrapper:hover {
+  background: rgba(255, 255, 255, 0.1);
+}
+
+.notification-wrapper i {
+  font-size: 1.2rem;
+}
+
+.notification-badge {
+  position: absolute;
+  top: -2px;
+  right: -2px;
+  background: var(--color-danger);
+  color: white;
+  font-size: 0.65rem;
+  font-weight: 800;
+  width: 18px;
+  height: 18px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  border-radius: 50%;
+  border: 2px solid var(--bg-card);
+  animation: pulseBadge 2s infinite;
+}
+
+@keyframes pulseBadge {
+  0% {
+    transform: scale(1);
+    box-shadow: 0 0 0 0 rgba(244, 63, 94, 0.7);
+  }
+
+  70% {
+    transform: scale(1.1);
+    box-shadow: 0 0 0 6px rgba(244, 63, 94, 0);
+  }
+
+  100% {
+    transform: scale(1);
+    box-shadow: 0 0 0 0 rgba(244, 63, 94, 0);
+  }
+}
+
+.notification-dropdown {
+  position: absolute;
+  top: 50px;
+  right: 0;
+  width: 320px;
+  max-height: 400px;
+  border-radius: var(--radius-md);
+  box-shadow: 0 10px 30px rgba(0, 0, 0, 0.5);
+  display: flex;
+  flex-direction: column;
+  z-index: 1000;
+  transform-origin: top right;
+  transition: opacity 0.2s, transform 0.2s;
+  overflow: hidden;
+  border: 1px solid rgba(255, 255, 255, 0.1);
+}
+
+.notification-dropdown.hidden {
+  opacity: 0;
+  transform: scale(0.95);
+  pointer-events: none;
+}
+
+.dropdown-header {
+  padding: 16px;
+  border-bottom: 1px solid rgba(255, 255, 255, 0.05);
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  background: rgba(0, 0, 0, 0.2);
+}
+
+.dropdown-header h4 {
+  font-size: 1rem;
+  font-weight: 700;
+  margin: 0;
+}
+
+.dropdown-header .text-btn {
+  background: none;
+  border: none;
+  color: var(--color-primary);
+  font-size: 0.8rem;
+  font-weight: 600;
+  cursor: pointer;
+}
+
+.dropdown-header .text-btn:hover {
+  text-decoration: underline;
+}
+
+.dropdown-body {
+  overflow-y: auto;
+  max-height: 340px;
+}
+
+.dropdown-body::-webkit-scrollbar {
+  width: 4px;
+}
+
+.dropdown-body::-webkit-scrollbar-track {
+  background: transparent;
+}
+
+.dropdown-body::-webkit-scrollbar-thumb {
+  background: rgba(255, 255, 255, 0.1);
+  border-radius: 4px;
+}
+
+.notification-item {
+  padding: 16px;
+  border-bottom: 1px solid rgba(255, 255, 255, 0.02);
+  display: flex;
+  gap: 12px;
+  cursor: pointer;
+  transition: var(--transition-smooth);
+}
+
+.notification-item:hover {
+  background: rgba(255, 255, 255, 0.03);
+}
+
+.notification-item.unread {
+  background: rgba(6, 182, 212, 0.05);
+}
+
+.notification-item.unread:hover {
+  background: rgba(6, 182, 212, 0.08);
+}
+
+.notif-icon {
+  width: 36px;
+  height: 36px;
+  border-radius: 50%;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  font-size: 1.1rem;
+  flex-shrink: 0;
+}
+
+.notif-icon.success {
+  background: rgba(16, 185, 129, 0.15);
+  color: var(--color-secondary);
+}
+
+.notif-icon.danger {
+  background: rgba(244, 63, 94, 0.15);
+  color: var(--color-danger);
+}
+
+.notif-icon.warning {
+  background: rgba(245, 158, 11, 0.15);
+  color: var(--color-warning);
+}
+
+.notif-icon.info {
+  background: rgba(6, 182, 212, 0.15);
+  color: var(--color-primary);
+}
+
+.notif-content {
+  flex: 1;
+}
+
+.notif-title {
+  font-size: 0.85rem;
+  font-weight: 700;
+  margin-bottom: 4px;
+  color: var(--text-light);
+}
+
+.notif-message {
+  font-size: 0.75rem;
+  color: var(--text-muted);
+  line-height: 1.4;
+  margin-bottom: 6px;
+}
+
+.notif-time {
+  font-size: 0.65rem;
+  color: #6b7280;
+}
+
+.empty-notifications {
+  padding: 32px 16px;
+  text-align: center;
+  color: var(--text-muted);
+}
+
+.empty-notifications i {
+  font-size: 2rem;
+  margin-bottom: 12px;
+  opacity: 0.5;
+}
+
+/* ==========================================
+   Hisse Senedi Öneri Paneli ve Kartları Stilleri
+   ========================================== */
+#suggested-stocks-panel {
+  margin-top: 24px;
+  padding-top: 20px;
+  border-top: 1px solid rgba(255, 255, 255, 0.05);
+  animation: fadeInUp 0.4s cubic-bezier(0.16, 1, 0.3, 1) forwards;
+}
+
+.suggested-stocks-header h4 {
+  font-size: 1rem;
+  font-weight: 700;
+  color: var(--text-light);
+  margin-bottom: 6px;
+  display: flex;
+  align-items: center;
+  gap: 8px;
+}
+
+.suggested-stocks-header p {
+  font-size: 0.8rem;
+  color: var(--text-muted);
+  margin-bottom: 16px;
+  line-height: 1.4;
+}
+
+.suggested-stocks-grid {
+  display: grid;
+  grid-template-columns: repeat(2, 1fr);
+  gap: 12px;
+  margin-bottom: 18px;
+}
+
+.stock-suggest-card {
+  background: rgba(255, 255, 255, 0.02);
+  border: 1px solid rgba(255, 255, 255, 0.04);
+  padding: 12px;
+  border-radius: var(--radius-md);
+  cursor: pointer;
+  transition: transform 0.25s ease, border-color 0.25s ease, box-shadow 0.25s ease, background 0.25s ease;
+  user-select: none;
+}
+
+.stock-suggest-card:hover {
+  transform: translateY(-3px);
+  background: rgba(255, 255, 255, 0.04);
+  border-color: rgba(6, 182, 212, 0.25);
+  box-shadow: 0 8px 24px -8px rgba(0, 0, 0, 0.5), 0 0 10px rgba(6, 182, 212, 0.05);
+}
+
+.stock-suggest-card:active {
+  transform: translateY(-1px);
+}
+
+.stock-suggest-main {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  margin-bottom: 4px;
+}
+
+.stock-suggest-code {
+  font-weight: 800;
+  font-size: 1.05rem;
+  color: var(--text-light);
+  letter-spacing: 0.5px;
+}
+
+.stock-suggest-price {
+  font-weight: 700;
+  font-size: 0.95rem;
+  color: var(--color-secondary); /* Yeşil pozitif ton */
+}
+
+.stock-suggest-company {
+  font-size: 0.82rem;
+  font-weight: 700;
+  color: var(--text-light);
+  margin-bottom: 2px;
+}
+
+.stock-suggest-desc {
+  font-size: 0.72rem;
+  color: var(--text-muted);
+  margin-bottom: 8px;
+  font-weight: 500;
+}
+
+.stock-suggest-reason {
+  font-size: 0.72rem;
+  color: var(--text-light);
+  display: flex;
+  align-items: center;
+  gap: 6px;
+  opacity: 0.85;
+}
+
+.disclaimer-box {
+  background: rgba(244, 63, 94, 0.03);
+  border: 1px solid rgba(244, 63, 94, 0.12);
+  padding: 10px 14px;
+  border-radius: var(--radius-md);
+  font-size: 0.72rem;
+  color: #f43f5e;
+  display: flex;
+  align-items: flex-start;
+  gap: 8px;
+  line-height: 1.4;
+  box-shadow: 0 4px 12px rgba(244, 63, 94, 0.02);
+}
+
+.disclaimer-box i {
+  font-size: 0.85rem;
+  margin-top: 1px;
+  flex-shrink: 0;
+}
+
+/* Mobil ekranlar için ek uyumlandırma */
+@media (max-width: 480px) {
+  .suggested-stocks-grid {
+    grid-template-columns: 1fr;
+    gap: 10px;
+  }
+}
+
+/* ==========================================
+   Dinamik Önizleme & Hisse Yatırım Kartı Stilleri
+   ========================================== */
+.inv-preview-box {
+  margin-top: 16px;
+  margin-bottom: 8px;
+  padding: 12px 16px;
+  background: rgba(6, 182, 212, 0.05);
+  border: 1px dashed rgba(6, 182, 212, 0.25);
+  border-radius: var(--radius-md);
+  box-shadow: 0 0 15px rgba(6, 182, 212, 0.05);
+  animation: fadeIn 0.35s cubic-bezier(0.16, 1, 0.3, 1) forwards;
+}
+
+.inv-preview-content {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  font-size: 0.88rem;
+  font-weight: 700;
+  color: var(--color-primary);
+  letter-spacing: 0.2px;
+}
+
+.inv-preview-content i {
+  font-size: 1rem;
+}
+
+/* Özel Hisse Senedi Kartı Stilleri */
+.investment-card.stock-card {
+  border-left: 4px solid var(--color-primary);
+  background: linear-gradient(135deg, rgba(15, 22, 42, 0.7) 0%, rgba(6, 182, 212, 0.03) 100%);
+}
+
+.investment-card.stock-card:hover {
+  border-left-color: var(--color-secondary);
+  box-shadow: 0 10px 25px -10px rgba(6, 182, 212, 0.15);
+}
+
+.stock-badge {
+  background: rgba(6, 182, 212, 0.1) !important;
+  color: var(--color-primary) !important;
+  border: 1px solid rgba(6, 182, 212, 0.2) !important;
+}
+
+.inv-icon-box.inv-Hisse {
+  background: rgba(6, 182, 212, 0.15) !important;
+  color: var(--color-primary) !important;
+}
+
+/* Form Yardımcı Açıklama Metinleri */
+.form-help-text {
+  display: block;
+  font-size: 0.72rem;
+  color: var(--text-muted);
+  margin-top: 5px;
+  font-weight: 400;
+  line-height: 1.3;
+  opacity: 0.85;
+}
+
+/* ==========================================================================
+   Açık Tema (Light Theme) Yatırım Portföyü Kartları Görsel Güçlendirmesi
+   ========================================================================== */
+
+/* Yatırım Kartı Genel Güçlendirmesi */
+body.light-theme .investment-card {
+  background: linear-gradient(135deg, #ffffff 0%, #f8fafc 100%) !important;
+  border: 1px solid rgba(15, 23, 42, 0.08) !important;
+  box-shadow: 0 4px 18px -2px rgba(15, 23, 42, 0.04), 0 2px 6px -1px rgba(15, 23, 42, 0.02) !important;
+}
+
+/* Kart Hover Efekti */
+body.light-theme .investment-card:hover {
+  background: #ffffff !important;
+  border-color: rgba(6, 182, 212, 0.25) !important;
+  transform: translateY(-4px) !important;
+  box-shadow: 0 16px 32px -8px rgba(15, 23, 42, 0.08), 0 4px 12px -2px rgba(15, 23, 42, 0.04) !important;
+}
+
+/* Hisse Yatırım Kartı Özel Stilleri */
+body.light-theme .investment-card.stock-card {
+  background: linear-gradient(135deg, #ffffff 0%, rgba(6, 182, 212, 0.02) 100%) !important;
+  border-left: 4px solid var(--color-primary) !important;
+}
+
+body.light-theme .investment-card.stock-card:hover {
+  border-left-color: var(--color-secondary) !important;
+}
+
+/* Header Çizgisi */
+body.light-theme .inv-card-header {
+  border-bottom: 1px solid rgba(15, 23, 42, 0.06) !important;
+}
+
+/* Yazı Kontrastı */
+body.light-theme .inv-name {
+  color: #0f172a !important;
+  font-weight: 800 !important;
+}
+
+body.light-theme .inv-type-badge {
+  color: #64748b !important;
+  font-weight: 700 !important;
+}
+
+body.light-theme .inv-val-row {
+  color: #475569 !important;
+  font-weight: 500 !important;
+}
+
+body.light-theme .inv-val-highlight {
+  color: #0f172a !important;
+  font-weight: 800 !important;
+}
+
+/* Varlık İkonları ve Renkleri */
+body.light-theme .inv-Altın {
+  background: rgba(245, 158, 11, 0.12) !important;
+  color: #b45309 !important; /* Daha okunaklı koyu amber */
+}
+
+body.light-theme .inv-Dolar {
+  background: rgba(16, 185, 129, 0.12) !important;
+  color: #047857 !important; /* Daha okunaklı koyu yeşil */
+}
+
+body.light-theme .inv-Euro {
+  background: rgba(99, 102, 241, 0.12) !important;
+  color: #4338ca !important; /* Daha okunaklı koyu çivit */
+}
+
+body.light-theme .inv-Hisse {
+  background: rgba(6, 182, 212, 0.12) !important;
+  color: #0369a1 !important; /* Daha okunaklı koyu mavi/turkuaz */
+}
+
+/* Kar/Zarar Rozetleri */
+body.light-theme .profit-positive {
+  background: rgba(16, 185, 129, 0.1) !important;
+  color: #047857 !important;
+  border: 1px solid rgba(16, 185, 129, 0.2) !important;
+  box-shadow: 0 4px 10px rgba(16, 185, 129, 0.04) !important;
+}
+
+body.light-theme .profit-negative {
+  background: rgba(244, 63, 94, 0.1) !important;
+  color: #be123c !important;
+  border: 1px solid rgba(244, 63, 94, 0.2) !important;
+  box-shadow: 0 4px 10px rgba(244, 63, 94, 0.04) !important;
+}
+
+body.light-theme .profit-zero {
+  background: rgba(15, 23, 42, 0.05) !important;
+  color: #475569 !important;
+  border: 1px solid rgba(15, 23, 42, 0.08) !important;
+}
+
+/* ==========================================================================
+   İşlem Arama Kutusu Görsel İyileştirmeleri (UX Geliştirmesi)
+   ========================================================================== */
+
+#analysis-search-input {
+  border-left: 3px solid var(--color-primary) !important;
+  background: rgba(6, 8, 19, 0.4) !important;
+  transition: var(--transition-smooth) !important;
+  padding-left: 16px !important;
+}
+
+body.light-theme #analysis-search-input {
+  background: rgba(0, 0, 0, 0.02) !important;
+  border-left-color: var(--color-primary) !important;
+}
+
+#analysis-search-input:focus {
+  border-left-color: var(--color-secondary) !important;
+  background: rgba(6, 8, 19, 0.6) !important;
+  box-shadow: 0 0 10px rgba(16, 185, 129, 0.1) !important;
+}
+
+body.light-theme #analysis-search-input:focus {
+  background: #ffffff !important;
+  box-shadow: 0 0 10px rgba(16, 185, 129, 0.08) !important;
+}
+
+/* ==========================================================================
+   Hisse Senedi Canlı Fiyat & Değişim Rozet Stilleri
+   ========================================================================== */
+.stock-change-badge {
+  font-size: 0.68rem;
+  padding: 3px 8px;
+  border-radius: 4px;
+  font-weight: 700;
+  display: inline-flex;
+  align-items: center;
+  gap: 4px;
+  transition: var(--transition-smooth);
+}
+
+.stock-change-badge.positive {
+  background: rgba(16, 185, 129, 0.15) !important;
+  color: var(--color-secondary) !important; /* Emerald Neon */
+  border: 1px solid rgba(16, 185, 129, 0.25) !important;
+}
+
+.stock-change-badge.negative {
+  background: rgba(244, 63, 94, 0.15) !important;
+  color: var(--color-danger) !important; /* Rose Neon */
+  border: 1px solid rgba(244, 63, 94, 0.25) !important;
+}
+
+.stock-change-badge.neutral {
+  background: rgba(255, 255, 255, 0.05) !important;
+  color: var(--text-muted) !important;
+  border: 1px solid rgba(255, 255, 255, 0.1) !important;
+}
+
+/* Açık Tema (Light Theme) Kontrast Güçlendirmesi */
+body.light-theme .stock-change-badge.positive {
+  background: rgba(16, 185, 129, 0.12) !important;
+  color: #047857 !important; /* Okunaklı Koyu Yeşil */
+  border-color: rgba(16, 185, 129, 0.2) !important;
+}
+
+body.light-theme .stock-change-badge.negative {
+  background: rgba(244, 63, 94, 0.12) !important;
+  color: #be123c !important; /* Okunaklı Koyu Kırmızı */
+  border-color: rgba(244, 63, 94, 0.2) !important;
+}
+
+body.light-theme .stock-change-badge.neutral {
+  background: rgba(0, 0, 0, 0.05) !important;
+  color: #475569 !important;
+  border-color: rgba(0, 0, 0, 0.08) !important;
+}
+
+.stock-suggest-price-box {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+}
+
+.stock-loading-state {
+  animation: fadeIn 0.35s ease-in-out;
+}
+
+/* ==========================================================================
+   Canlı Piyasa Özeti Kart Stilleri
+   ========================================================================== */
+.market-card {
+  position: relative;
+  overflow: hidden;
+  transition: all 0.3s cubic-bezier(0.4, 0, 0.2, 1);
+  border: 1px solid rgba(255, 255, 255, 0.05);
+}
+
+.market-card:hover {
+  transform: translateY(-2px);
+  border-color: rgba(6, 182, 212, 0.25) !important;
+  box-shadow: 0 8px 20px rgba(0, 0, 0, 0.3), inset 0 0 12px rgba(6, 182, 212, 0.05);
+}
+
+.market-change {
+  display: inline-flex;
+  align-items: center;
+  gap: 4px;
+  font-weight: 700;
+  font-size: 0.65rem;
+  margin-top: 1px;
+}
+
+.market-change.positive {
+  color: var(--color-secondary) !important;
+}
+
+.market-change.negative {
+  color: var(--color-danger) !important;
+}
+
+.market-change.neutral {
+  color: var(--text-muted) !important;
+}
+
+/* Açık Tema (Light Theme) Kontrastı */
+body.light-theme .market-card {
+  background: rgba(255, 255, 255, 0.7);
+  border-color: rgba(0, 0, 0, 0.06);
+}
+
+body.light-theme .market-card:hover {
+  border-color: rgba(6, 182, 212, 0.35) !important;
+  box-shadow: 0 6px 15px rgba(0, 0, 0, 0.05);
+  background: rgba(255, 255, 255, 0.9);
+}
+
+body.light-theme .market-change.positive {
+  color: #047857 !important;
+}
+
+body.light-theme .market-change.negative {
+  color: #be123c !important;
+}
+
+body.light-theme .market-change.neutral {
+  color: #475569 !important;
+}
+
+/* ==========================================================================
+   Yatırım İşlemleri Etiketleri (Investment Transaction Badges)
+   ========================================================================== */
+.tx-badge {
+  display: inline-flex;
+  align-items: center;
+  font-size: 0.65rem;
+  font-weight: 800;
+  padding: 1px 6px;
+  border-radius: var(--radius-sm);
+  margin-left: 8px;
+  text-transform: uppercase;
+  letter-spacing: 0.5px;
+  vertical-align: middle;
+  line-height: 1.2;
+}
+
+.badge-yatirim {
+  background: rgba(6, 182, 212, 0.12);
+  color: var(--color-primary);
+  border: 1px solid rgba(6, 182, 212, 0.2);
+}
+
+.badge-hisse {
+  background: rgba(244, 63, 94, 0.12);
+  color: var(--color-danger);
+  border: 1px solid rgba(244, 63, 94, 0.2);
+}
+
+.badge-altin {
+  background: rgba(245, 158, 11, 0.12);
+  color: var(--color-warning);
+  border: 1px solid rgba(245, 158, 11, 0.2);
+}
+
+.badge-doviz {
+  background: rgba(16, 185, 129, 0.12);
+  color: var(--color-secondary);
+  border: 1px solid rgba(16, 185, 129, 0.2);
+}
+
+/* Açık Tema Uyumluluğu */
+body.light-theme .badge-yatirim {
+  background: rgba(6, 182, 212, 0.08);
+  color: #0891b2;
+  border-color: rgba(6, 182, 212, 0.15);
+}
+
+body.light-theme .badge-hisse {
+  background: rgba(225, 29, 72, 0.08);
+  color: #e11d48;
+  border-color: rgba(225, 29, 72, 0.15);
+}
+
+body.light-theme .badge-altin {
+  background: rgba(217, 119, 6, 0.08);
+  color: #b45309;
+  border-color: rgba(217, 119, 6, 0.15);
+}
+
+body.light-theme .badge-doviz {
+  background: rgba(5, 150, 105, 0.08);
+  color: #059669;
+  border-color: rgba(5, 150, 105, 0.15);
+}
+
+/* Yatırım Tutarı ve Bos Tutar CSS Stilleri */
+.tx-amount-text.investment-amount {
+  color: var(--color-primary) !important;
+  font-weight: 700;
+}
+
+body.light-theme .tx-amount-text.investment-amount {
+  color: #0891b2 !important;
+}
+
+.tx-amount-text.investment-amount-empty {
+  color: var(--text-muted) !important;
+  font-weight: 400;
+  opacity: 0.65;
+}

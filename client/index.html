@@ -1,0 +1,1119 @@
+<!DOCTYPE html>
+<html lang="tr">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>FinTrack - Akıllı Finans Yönetimi</title>
+  <!-- Google Fonts: Plus Jakarta Sans for premium typography -->
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@300;400;500;600;700;800&display=swap" rel="stylesheet">
+  <!-- FontAwesome Icons -->
+  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+  <!-- CSS Stylesheet -->
+  <link rel="stylesheet" href="style.css">
+  <!-- Chart.js CDN for modern dark charts -->
+  <script src="https://cdn.jsdelivr.net/npm/chart.js"></script>
+  <!-- jsPDF CDN for professional PDF reports -->
+  <script src="https://cdnjs.cloudflare.com/ajax/libs/jspdf/2.5.1/jspdf.umd.min.js"></script>
+</head>
+<body>
+  <!-- Tam Ekran Modern Yükleme Ekranı (App Loader) -->
+  <div id="app-loader">
+    <div class="loader-content">
+      <div class="app-logo loader-logo">
+        <div class="logo-icon">
+          <i class="fa-solid fa-chart-pie"></i>
+        </div>
+        <span class="logo-text">Fin<span class="highlight">Track</span></span>
+      </div>
+      <div class="loader-spinner"></div>
+      <p class="loader-text">Akıllı Finans Paneli Hazırlanıyor...</p>
+    </div>
+  </div>
+  <!-- Glowing Background Orbs for Premium Dark Theme -->
+  <div class="glow-orb orb-1"></div>
+  <div class="glow-orb orb-2"></div>
+
+  <!-- Header Area -->
+  <header class="app-header">
+    <div class="logo">
+      <div class="logo-icon">
+        <i class="fa-solid fa-chart-pie"></i>
+      </div>
+      <span class="logo-text">Fin<span class="highlight">Track</span></span>
+    </div>
+    
+    <div class="header-right">
+      <!-- System Status -->
+      <div class="system-status">
+        <span class="status-dot pinging" id="server-status-dot"></span>
+        <span class="status-text" id="server-status-text">Sunucu Bağlanıyor...</span>
+      </div>
+
+      <!-- Date & Time (Dynamic) -->
+      <div class="header-date-time hidden" id="header-date-time">
+        <i class="fa-regular fa-calendar-days"></i>
+        <span id="live-time-text">Yükleniyor...</span>
+      </div>
+
+      <!-- User Profile & Notifications (Hidden initially) -->
+      <div class="user-profile-header hidden" id="user-profile-header">
+        
+        <div class="user-avatar" id="header-avatar">U</div>
+        <span class="user-name-text" id="header-user-name">Kullanıcı</span>
+        <button class="btn-logout" id="btn-logout" title="Çıkış Yap">
+          <i class="fa-solid fa-right-from-bracket"></i>
+        </button>
+      </div>
+    </div>
+  </header>
+
+  <!-- Notification Toast Container -->
+  <div id="toast-container" class="toast-container"></div>
+
+  <!-- Main Container -->
+  <main class="main-container">
+    
+    <section class="auth-section fade-in-up" id="login-screen">
+      <div class="auth-card glass">
+        <div class="auth-logo-box">
+          <div class="logo-icon">
+            <i class="fa-solid fa-chart-pie"></i>
+          </div>
+          <span class="logo-text">Fin<span class="highlight">Track</span></span>
+        </div>
+        <div class="auth-header">
+          <h2>Giriş Yap</h2>
+          <p>Finansal kontrolünüze kaldığı yerden devam edin.</p>
+        </div>
+
+        <form id="login-form" class="auth-form">
+          <div class="form-group">
+            <label for="login-email"><i class="fa-solid fa-envelope"></i> E-posta Adresi</label>
+            <input type="email" id="login-email" placeholder="ornek@fintrack.com" required>
+          </div>
+
+          <div class="form-group">
+            <label for="login-password"><i class="fa-solid fa-lock"></i> Şifre</label>
+            <div class="password-wrapper">
+              <input type="password" id="login-password" placeholder="••••••••" required>
+              <button type="button" class="password-toggle-btn" id="toggle-login-password" tabindex="-1">
+                <i class="fa-regular fa-eye"></i>
+              </button>
+            </div>
+          </div>
+
+          <button type="submit" class="btn btn-primary btn-block" id="btn-login-submit">
+            Giriş Yap <i class="fa-solid fa-arrow-right-to-bracket"></i>
+          </button>
+        </form>
+
+        <div class="auth-footer">
+          <p>Hesabınız yok mu? <a href="#" id="link-to-register">Kayıt Olun</a></p>
+        </div>
+      </div>
+
+      <!-- Connection Status Card in Auth View -->
+      <div class="status-card-compact glass">
+        <div class="card-header-compact">
+          <i class="fa-solid fa-circle-nodes card-icon"></i>
+          <span>Altyapı Durumu</span>
+        </div>
+        <div class="status-items-compact">
+          <div class="status-item-compact">
+            <span>API: <strong id="compact-api-status" class="status-wait">Bekleniyor</strong></span>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <section class="auth-section hidden fade-in-up" id="register-screen">
+      <div class="auth-card glass">
+        <div class="auth-logo-box">
+          <div class="logo-icon">
+            <i class="fa-solid fa-chart-pie"></i>
+          </div>
+          <span class="logo-text">Fin<span class="highlight">Track</span></span>
+        </div>
+        <div class="auth-header">
+          <h2>Hesap Oluştur</h2>
+          <p>Kişisel bütçenizi akıllıca yönetmeye bugün başlayın.</p>
+        </div>
+
+        <form id="register-form" class="auth-form">
+          <div class="form-group">
+            <label for="register-name"><i class="fa-solid fa-user"></i> Ad Soyad</label>
+            <input type="text" id="register-name" placeholder="Ahmet Yılmaz" required>
+          </div>
+
+          <div class="form-group">
+            <label for="register-email"><i class="fa-solid fa-envelope"></i> E-posta Adresi</label>
+            <input type="email" id="register-email" placeholder="ornek@fintrack.com" required>
+          </div>
+
+          <div class="form-group">
+            <label for="register-password"><i class="fa-solid fa-lock"></i> Şifre</label>
+            <div class="password-wrapper">
+              <input type="password" id="register-password" placeholder="En az 6 karakter" required minlength="6">
+              <button type="button" class="password-toggle-btn" id="toggle-register-password" tabindex="-1">
+                <i class="fa-regular fa-eye"></i>
+              </button>
+            </div>
+          </div>
+
+          <button type="submit" class="btn btn-primary btn-block" id="btn-register-submit">
+            Kayıt Ol <i class="fa-solid fa-user-plus"></i>
+          </button>
+        </form>
+
+        <div class="auth-footer">
+          <p>Zaten hesabınız var mı? <a href="#" id="link-to-login">Giriş Yapın</a></p>
+        </div>
+      </div>
+    </section>
+
+    <!-- 3. DASHBOARD SCREEN (Ana Panel - Giriş Sonrası) -->
+    <section class="dashboard-section hidden fade-in-up" id="dashboard-screen">
+      <!-- Welcome Banner -->
+      <div class="dashboard-banner glass">
+        <div class="banner-content">
+          <h1 class="welcome-banner-title">
+            Hoş geldin, <span class="gradient-text" id="user-display-name">Kullanıcı</span>! 👋
+          </h1>
+          <p class="banner-subtitle">
+            Finansal göstergeleriniz güncel ve stabil görünüyor.
+          </p>
+        </div>
+        <div class="banner-badge">
+          <span class="badge-text"><i class="fa-solid fa-shield-halved"></i> Güvenli Oturum</span>
+        </div>
+      </div>
+
+      <!-- Bugünkü Finans Özeti Şeridi -->
+      <div class="today-summary-bar glass">
+        <div class="summary-bar-title">
+          <i class="fa-solid fa-bolt-lightning text-primary-icon"></i>
+          <span>Bugünkü Finans Özeti</span>
+        </div>
+        <div class="summary-bar-metrics">
+          <div class="summary-metric">
+            <span class="metric-label">Bugünkü Akış:</span>
+            <span class="metric-value neutral" id="today-net-flow">₺0,00</span>
+          </div>
+          <div class="summary-metric">
+            <span class="metric-label">Bugünkü İşlem:</span>
+            <span class="metric-value" id="today-tx-count">0 İşlem</span>
+          </div>
+          <div class="summary-metric">
+            <span class="metric-label">Finansal Durum:</span>
+            <span class="metric-value" id="today-health-status">Hesaplanıyor...</span>
+          </div>
+        </div>
+      </div>
+
+      <!-- Navigation Tabs for Budget and Investment -->
+      <div class="dashboard-tabs">
+        <button class="tab-btn active" id="tab-budget" data-target="budget-view">
+          <i class="fa-solid fa-wallet"></i> Bütçe Paneli
+        </button>
+        <button class="tab-btn" id="tab-investment" data-target="investment-view">
+          <i class="fa-solid fa-chart-line"></i> Yatırım Takibi
+        </button>
+        <button class="tab-btn" id="tab-analysis" data-target="analysis-view">
+          <i class="fa-solid fa-chart-pie"></i> Analizler
+        </button>
+        <button class="tab-btn" id="tab-goals" data-target="goals-view">
+          <i class="fa-solid fa-bullseye"></i> Hedefler
+        </button>
+        <button class="tab-btn" id="tab-settings" data-target="settings-view">
+          <i class="fa-solid fa-gear"></i> Ayarlar
+        </button>
+      </div>
+
+      <!-- 3.1. BÜTÇE GÖRÜNÜMÜ -->
+      <div id="budget-view" class="dashboard-tab-content">
+        <!-- Financial Cards (Net Balance, Income, Expenses) -->
+        <div class="financial-grid">
+        <!-- Card 1: Total Net Balance -->
+        <div class="fin-card balance glass">
+          <div class="fin-card-header">
+            <span class="fin-card-title">Toplam Net Bakiye</span>
+            <div class="fin-icon balance-icon">
+              <i class="fa-solid fa-wallet"></i>
+            </div>
+          </div>
+          <div class="fin-card-value" id="net-balance-value">₺0,00</div>
+          <div class="fin-card-footer" id="net-balance-status">
+            <i class="fa-solid fa-arrow-right-left"></i> İşlem bekleniyor
+          </div>
+        </div>
+
+        <!-- Card 2: Total Income -->
+        <div class="fin-card income glass">
+          <div class="fin-card-header">
+            <span class="fin-card-title">Toplam Gelirler</span>
+            <div class="fin-icon income-icon">
+              <i class="fa-solid fa-arrow-down"></i>
+            </div>
+          </div>
+          <div class="fin-card-value" id="total-income-value">₺0,00</div>
+          <div class="fin-card-footer text-muted">Bu Ayki Toplam Kazanç</div>
+        </div>
+
+        <!-- Card 3: Total Expenses -->
+        <div class="fin-card expense glass">
+          <div class="fin-card-header">
+            <span class="fin-card-title">Toplam Giderler</span>
+            <div class="fin-icon expense-icon">
+              <i class="fa-solid fa-arrow-up"></i>
+            </div>
+          </div>
+          <div class="fin-card-value" id="total-expense-value">₺0,00</div>
+          <div class="fin-card-footer text-muted">Bu Ayki Toplam Harcama</div>
+        </div>
+
+        <!-- Card 4: Savings Rate -->
+        <div class="fin-card savings glass" id="savings-rate-card">
+          <div class="fin-card-header">
+            <span class="fin-card-title">Tasarruf Oranı</span>
+            <div class="fin-icon savings-icon">
+              <i class="fa-solid fa-piggy-bank"></i>
+            </div>
+          </div>
+          <div class="fin-card-value" id="savings-rate-value">0%</div>
+          <div class="fin-card-footer" id="savings-rate-status">
+            <i class="fa-solid fa-arrow-trend-up"></i> Gelir bekleniyor
+          </div>
+        </div>
+      </div>
+
+      <!-- Akıllı Finansal Öneriler ve Sağlık Skoru Paneli -->
+      <div class="suggestions-dashboard-panel" style="margin-top: 24px; margin-bottom: 24px;">
+        <div class="suggestions-dashboard-grid">
+          
+          <!-- Sol Kart: Finansal Sağlık Skoru -->
+          <div class="fin-card suggestions-score-card glass" style="padding: 28px; display: flex; flex-direction: column; align-items: center; justify-content: center; text-align: center; border-radius: var(--radius-lg);">
+            <span class="fin-card-title" style="margin-bottom: 20px; font-weight: 700; font-size: 1.05rem; display: flex; align-items: center; gap: 8px;">
+              <i class="fa-solid fa-heart-pulse text-accent-icon"></i> Finansal Sağlık Skoru
+            </span>
+            
+            <!-- SVG Ring Progress -->
+            <div class="score-ring-container" style="position: relative; width: 140px; height: 140px; display: flex; align-items: center; justify-content: center;">
+              <svg width="140" height="140" class="score-ring-svg" style="transform: rotate(-90deg);">
+                <!-- Arka Plan Halkası -->
+                <circle cx="70" cy="70" r="58" class="ring-bg" stroke="rgba(255, 255, 255, 0.05)" stroke-width="12" fill="transparent"/>
+                <!-- Ön İlerleme Halkası -->
+                <circle cx="70" cy="70" r="58" class="ring-progress" id="health-score-ring" stroke="var(--color-primary)" stroke-width="12" fill="transparent" stroke-dasharray="364.4" stroke-dashoffset="364.4" stroke-linecap="round" style="transition: stroke-dashoffset 1s ease-in-out, stroke 0.4s ease;"/>
+              </svg>
+              <div class="score-text-overlay" style="position: absolute; display: flex; flex-direction: column; align-items: center; justify-content: center;">
+                <span class="score-number" id="health-score-text" style="font-size: 2.2rem; font-weight: 800; color: var(--text-light); line-height: 1;">0</span>
+                <span class="score-label" id="health-score-label" style="font-size: 0.72rem; font-weight: 600; text-transform: uppercase; letter-spacing: 1px; color: var(--text-muted); margin-top: 4px;">Hesaplanıyor</span>
+              </div>
+            </div>
+            
+            <p class="text-muted" style="font-size: 0.8rem; margin-top: 18px; line-height: 1.4;">Finansal alışkanlıklarınıza ve dengenize göre anlık puan durumunuz.</p>
+          </div>
+          
+          <!-- Sağ Kart: Akıllı Finansal Öneriler -->
+          <div class="fin-card suggestions-list-card glass" style="padding: 28px; border-radius: var(--radius-lg); display: flex; flex-direction: column;">
+            <span class="fin-card-title" style="margin-bottom: 16px; font-weight: 700; font-size: 1.05rem; display: flex; align-items: center; gap: 8px;">
+              <i class="fa-solid fa-lightbulb text-warning"></i> Akıllı Finansal Öneriler
+            </span>
+            
+            <!-- Kaydırılabilir Öneri Listesi Konteyneri -->
+            <div class="suggestions-scroll-container" id="dashboard-suggestions-list" style="flex: 1; max-height: 190px; overflow-y: auto; padding-right: 8px; display: flex; flex-direction: column; gap: 12px;">
+              <!-- Dinamik öneriler buraya basılacak -->
+              <div class="empty-state-notice" style="padding: 20px 0;">
+                <i class="fa-solid fa-shield-heart empty-icon" style="font-size: 2rem; color: var(--color-primary); opacity: 0.8;"></i>
+                <p style="font-size: 0.88rem; margin-top: 8px;">Finansal durumunuz analiz ediliyor...</p>
+              </div>
+            </div>
+          </div>
+
+        </div>
+      </div>
+
+      <!-- Dashboard Columns (Form & History List) -->
+      <div class="dashboard-body-grid">
+        <!-- Left Column: Add Transaction Form -->
+        <div class="dashboard-col-form glass">
+          <div class="col-header">
+            <h3><i class="fa-solid fa-square-plus text-primary-icon"></i> Yeni İşlem Ekle</h3>
+            <p>Gelir veya gider kaydını anında sisteme ekleyin.</p>
+          </div>
+
+          <form id="transaction-form" class="transaction-form">
+            <div class="form-row-2">
+              <div class="form-group">
+                <label for="tx-amount"><i class="fa-solid fa-turkish-lira-sign"></i> Miktar</label>
+                <input type="number" step="any" id="tx-amount" placeholder="0.00" required min="0.01">
+              </div>
+
+              <div class="form-group">
+                <label for="tx-type"><i class="fa-solid fa-tags"></i> İşlem Tipi</label>
+                <select id="tx-type" required>
+                  <option value="expense" selected>Gider (-)</option>
+                  <option value="income">Gelir (+)</option>
+                </select>
+              </div>
+            </div>
+
+            <div class="form-row-2">
+              <div class="form-group">
+                <label for="tx-category"><i class="fa-solid fa-list"></i> Kategori</label>
+                <select id="tx-category" required>
+                  <option value="Market">Market</option>
+                  <option value="Fatura">Fatura</option>
+                  <option value="Maaş">Maaş</option>
+                  <option value="Eğitim">Eğitim</option>
+                  <option value="Eğlence">Eğlence</option>
+                  <option value="Ulaşım">Ulaşım</option>
+                  <option value="Yatırım">Yatırım</option>
+                  <option value="Diğer">Diğer</option>
+                </select>
+              </div>
+
+              <div class="form-group">
+                <label for="tx-date"><i class="fa-solid fa-calendar-days"></i> Tarih</label>
+                <input type="date" id="tx-date">
+              </div>
+            </div>
+
+            <div class="form-group">
+              <label for="tx-description"><i class="fa-solid fa-pen-nib"></i> Açıklama (İsteğe Bağlı)</label>
+              <input type="text" id="tx-description" placeholder="Örn: Haftalık market alışverişi" maxlength="100">
+            </div>
+
+            <button type="submit" class="btn btn-primary btn-block" id="btn-tx-submit">
+              İşlemi Ekle <i class="fa-solid fa-plus"></i>
+            </button>
+          </form>
+        </div>
+
+        <!-- Right Column: Transaction History -->
+        <div class="dashboard-col-history glass">
+          <div class="col-header-list">
+            <h3><i class="fa-solid fa-clock-rotate-left text-accent-icon"></i> İşlem Geçmişi</h3>
+            <span class="tx-counter-badge" id="tx-counter-text">0 İşlem</span>
+          </div>
+
+          <div class="transaction-list-wrapper" id="tx-list-container">
+            <!-- Loading or Empty state gets injected here -->
+            <div class="empty-state-notice">
+              <i class="fa-solid fa-receipt empty-icon"></i>
+              <p>Kayıtlı işlem bulunamadı. İlk işleminizi soldaki formdan ekleyebilirsiniz!</p>
+            </div>
+          </div>
+        </div>
+      </div>
+
+      <!-- Charts Grid Section -->
+      <div class="dashboard-charts-grid">
+        <!-- Chart 1: Category Expenses -->
+        <div class="chart-card glass">
+          <div class="chart-header">
+            <h3><i class="fa-solid fa-chart-pie text-primary-icon"></i> Kategori Bazlı Gider Dağılımı</h3>
+            <p>Harcamalarınızın kategorilere göre dağılım analizi.</p>
+          </div>
+          <div class="chart-container">
+            <canvas id="category-chart"></canvas>
+          </div>
+        </div>
+
+        <!-- Chart 2: Income vs Expense Comparison -->
+        <div class="chart-card glass">
+          <div class="chart-header">
+            <h3><i class="fa-solid fa-chart-bar text-accent-icon"></i> Gelir / Gider Karşılaştırması</h3>
+            <p>Toplam kazanç ve harcama oranlarınızın kıyaslaması.</p>
+          </div>
+          <div class="chart-container">
+            <canvas id="compare-chart"></canvas>
+          </div>
+        </div>
+      </div>
+
+      <!-- Financial Suggestions & Advice Panel -->
+      <div class="dashboard-suggestions-panel glass">
+        <div class="suggestions-header">
+          <h3><i class="fa-solid fa-brain text-success-icon"></i> Finansal Analiz & Bütçe Asistanı</h3>
+          <p>Harcama alışkanlıklarınıza göre otomatik üretilen kişiselleştirilmiş bütçe önerileri.</p>
+        </div>
+        <div class="suggestions-list" id="suggestions-list-container">
+          <!-- Suggestion cards get dynamically injected here -->
+          <div class="empty-state-notice">
+            <i class="fa-solid fa-circle-question empty-icon"></i>
+            <p>Öneri ve analiz üretilebilmesi için öncelikle işlem geçmişinizi oluşturmanız gerekmektedir.</p>
+          </div>
+        </div>
+      </div> <!-- suggestions-panel sonu -->
+    </div> <!-- budget-view sonu -->
+
+      <!-- 3.2. YATIRIM GÖRÜNÜMÜ -->
+      <div id="investment-view" class="dashboard-tab-content hidden">
+        <!-- Investment Summary Cards -->
+        <div class="financial-grid">
+          <!-- Card 1: Total Portfolio Value -->
+          <div class="fin-card balance glass" id="inv-total-value-card">
+            <div class="fin-card-header">
+              <span class="fin-card-title">Toplam Yatırım Değeri</span>
+              <div class="fin-icon balance-icon" style="background: rgba(6, 182, 212, 0.1); color: var(--color-primary);">
+                <i class="fa-solid fa-chart-simple"></i>
+              </div>
+            </div>
+            <div class="fin-card-value" id="inv-total-value">₺0,00</div>
+            <div class="fin-card-footer text-muted" id="inv-total-value-footer">
+              Portföy Güncel Değeri
+            </div>
+          </div>
+
+          <!-- Card 2: Total Purchase Cost -->
+          <div class="fin-card savings glass" id="inv-total-cost-card">
+            <div class="fin-card-header">
+              <span class="fin-card-title">Toplam Hesaplanan Tutar</span>
+              <div class="fin-icon savings-icon" style="background: rgba(99, 102, 241, 0.1); color: var(--color-accent);">
+                <i class="fa-solid fa-scale-balanced"></i>
+              </div>
+            </div>
+            <div class="fin-card-value" id="inv-total-cost">₺0,00</div>
+            <div class="fin-card-footer text-muted">Toplam Hesaplanan Portföy Tutarı</div>
+          </div>
+
+          <!-- Card 3: Total Profit/Loss -->
+          <div class="fin-card profit-loss glass" id="inv-total-profit-card">
+            <div class="fin-card-header">
+              <span class="fin-card-title">Toplam Kar/Zarar</span>
+              <div class="fin-icon" id="inv-total-profit-icon" style="background: rgba(255, 255, 255, 0.05); color: var(--text-muted); width: 34px; height: 34px; border-radius: 50%; display: flex; align-items: center; justify-content: center; font-size: 0.9rem;">
+                <i class="fa-solid fa-arrow-trend-up"></i>
+              </div>
+            </div>
+            <div class="fin-card-value" id="inv-total-profit">₺0,00</div>
+            <div class="fin-card-footer" id="inv-total-profit-percentage">
+              <i class="fa-solid fa-clock"></i> İşlem bekleniyor
+            </div>
+          </div>
+        </div>
+
+        <!-- Canlı Piyasa Özeti (Gram Altın, Dolar, Euro) Paneli -->
+        <div class="market-summary-panel glass" style="margin-top: 24px; padding: 20px; border-radius: var(--radius-lg);">
+          <div class="market-summary-header" style="display: flex; justify-content: space-between; align-items: center; margin-bottom: 15px;">
+            <h4 style="font-size: 1rem; font-weight: 700; color: var(--text-light); display: flex; align-items: center; gap: 8px; margin: 0;">
+              <i class="fa-solid fa-globe text-primary-icon"></i> Canlı Piyasa Özeti
+            </h4>
+            <span class="market-status-badge" id="market-status-badge" style="font-size: 0.7rem; background: rgba(16, 185, 129, 0.08); border: 1px solid rgba(16, 185, 129, 0.15); color: var(--color-secondary); padding: 3px 10px; border-radius: var(--radius-full); font-weight: 600; display: inline-flex; align-items: center; gap: 6px;">
+              <i class="fa-solid fa-circle-check"></i> Canlı Fiyatlar
+            </span>
+          </div>
+          <div class="market-summary-grid" style="display: grid; grid-template-columns: repeat(3, 1fr); gap: 15px;">
+            <!-- Gram Altın -->
+            <div class="market-card glass" id="market-gold" style="padding: 15px; border-radius: var(--radius-md); display: flex; align-items: center; gap: 12px; transition: var(--transition-smooth);">
+              <div class="market-icon" style="background: rgba(245, 158, 11, 0.1); color: var(--color-warning); width: 40px; height: 40px; border-radius: var(--radius-md); display: flex; align-items: center; justify-content: center; font-size: 1.2rem;">
+                <i class="fa-solid fa-coins"></i>
+              </div>
+              <div class="market-info" style="display: flex; flex-direction: column;">
+                <span style="font-size: 0.72rem; color: var(--text-muted); font-weight: 600;">Gram Altın</span>
+                <span class="market-price" id="market-gold-price" style="font-size: 1.15rem; font-weight: 800; color: var(--text-light); margin-top: 2px;">₺4.352,00</span>
+                <span class="market-change positive" id="market-gold-change" style="font-size: 0.65rem; font-weight: 700; color: var(--color-secondary); margin-top: 1px;"><i class="fa-solid fa-arrow-trend-up"></i> +0,00%</span>
+              </div>
+            </div>
+            <!-- Dolar (USD) -->
+            <div class="market-card glass" id="market-usd" style="padding: 15px; border-radius: var(--radius-md); display: flex; align-items: center; gap: 12px; transition: var(--transition-smooth);">
+              <div class="market-icon" style="background: rgba(16, 185, 129, 0.1); color: var(--color-secondary); width: 40px; height: 40px; border-radius: var(--radius-md); display: flex; align-items: center; justify-content: center; font-size: 1.2rem;">
+                <i class="fa-solid fa-dollar-sign"></i>
+              </div>
+              <div class="market-info" style="display: flex; flex-direction: column;">
+                <span style="font-size: 0.72rem; color: var(--text-muted); font-weight: 600;">Dolar Kuru (USD)</span>
+                <span class="market-price" id="market-usd-price" style="font-size: 1.15rem; font-weight: 800; color: var(--text-light); margin-top: 2px;">₺39,00</span>
+                <span class="market-change positive" id="market-usd-change" style="font-size: 0.65rem; font-weight: 700; color: var(--color-secondary); margin-top: 1px;"><i class="fa-solid fa-arrow-trend-up"></i> +0,00%</span>
+              </div>
+            </div>
+            <!-- Euro (EUR) -->
+            <div class="market-card glass" id="market-eur" style="padding: 15px; border-radius: var(--radius-md); display: flex; align-items: center; gap: 12px; transition: var(--transition-smooth);">
+              <div class="market-icon" style="background: rgba(99, 102, 241, 0.1); color: var(--color-accent); width: 40px; height: 40px; border-radius: var(--radius-md); display: flex; align-items: center; justify-content: center; font-size: 1.2rem;">
+                <i class="fa-solid fa-euro-sign"></i>
+              </div>
+              <div class="market-info" style="display: flex; flex-direction: column;">
+                <span style="font-size: 0.72rem; color: var(--text-muted); font-weight: 600;">Euro Kuru (EUR)</span>
+                <span class="market-price" id="market-eur-price" style="font-size: 1.15rem; font-weight: 800; color: var(--text-light); margin-top: 2px;">₺44,00</span>
+                <span class="market-change positive" id="market-eur-change" style="font-size: 0.65rem; font-weight: 700; color: var(--color-secondary); margin-top: 1px;"><i class="fa-solid fa-arrow-trend-up"></i> +0,00%</span>
+              </div>
+            </div>
+          </div>
+        </div>
+
+        <!-- Investment Actions & Card List Grid -->
+        <div class="dashboard-body-grid">
+          <!-- Left Column: Add Investment Form -->
+          <div class="dashboard-col-form glass">
+            <div class="col-header">
+              <h3><i class="fa-solid fa-folder-plus text-primary-icon"></i> Yeni Yatırım Ekle</h3>
+              <p>Aldığınız yatırım varlığını manuel olarak portföyünüze işleyin.</p>
+            </div>
+
+            <form id="investment-form" class="transaction-form">
+              <div class="form-row-2">
+                <div class="form-group">
+                  <label for="inv-type"><i class="fa-solid fa-layer-group"></i> Yatırım Türü</label>
+                  <select id="inv-type" required>
+                    <option value="Altın" selected>Altın</option>
+                    <option value="Dolar">Dolar</option>
+                    <option value="Euro">Euro</option>
+                    <option value="Hisse Senedi">Hisse Senedi</option>
+                  </select>
+                </div>
+
+                <div class="form-group" id="inv-name-group">
+                  <label for="inv-name" id="inv-name-label"><i class="fa-solid fa-signature"></i> Yatırım Adı</label>
+                  <input type="text" id="inv-name" placeholder="Örn: Gram Altın, BTC, THYAO" required maxlength="50">
+                  <select id="inv-stock-select" class="hidden" style="margin-top: 5px;">
+                    <option value="" disabled selected>Hisse seçin...</option>
+                    <option value="ASELS">ASELS - Aselsan</option>
+                    <option value="THYAO">THYAO - Türk Hava Yolları</option>
+                    <option value="GARAN">GARAN - Garanti BBVA</option>
+                    <option value="TUPRS">TUPRS - Tüpraş</option>
+                    <option value="AKBNK">AKBNK - Akbank</option>
+                    <option value="EREGL">EREGL - Erdemir</option>
+                    <option value="BIMAS">BIMAS - BİM</option>
+                    <option value="KCHOL">KCHOL - Koç Holding</option>
+                    <option value="SASA">SASA - Sasa Polyester</option>
+                    <option value="manual">Diğer / Manuel Giriş</option>
+                  </select>
+                </div>
+              </div>
+
+              <div class="form-row-2">
+                <div class="form-group">
+                  <label for="inv-amount" id="inv-amount-label"><i class="fa-solid fa-coins"></i> Miktar</label>
+                  <input type="number" step="any" id="inv-amount" placeholder="0.00" required min="0.000001">
+                </div>
+
+                <div class="form-group">
+                  <label for="inv-purchase-price"><i class="fa-solid fa-tag"></i> Alış Fiyatı (Toplam ₺)</label>
+                  <input type="number" step="any" id="inv-purchase-price" placeholder="0.00" required min="0">
+                  <span class="form-help-text">Toplam yatırım tutarını manuel girin</span>
+                </div>
+              </div>
+
+              <!-- Altın Birimi Seçimi (Sadece Altın yatırımında gösterilir) -->
+              <div class="form-row-2" id="inv-unit-row">
+                <div class="form-group" id="inv-unit-group">
+                  <label for="inv-unit"><i class="fa-solid fa-weight-hanging"></i> Altın Birimi</label>
+                  <select id="inv-unit">
+                    <option value="gr" selected>Gram (gr)</option>
+                    <option value="kg">Kilogram (kg)</option>
+                  </select>
+                </div>
+                <div class="form-group" style="visibility: hidden; opacity: 0; pointer-events: none;">
+                  <label>Spacer</label>
+                  <select disabled><option></option></select>
+                </div>
+              </div>
+
+              <div class="form-row-2">
+                <div class="form-group">
+                  <label for="inv-current-price"><i class="fa-solid fa-arrow-trend-up"></i> Güncel Fiyat (₺)</label>
+                  <input type="number" step="any" id="inv-current-price" placeholder="0.00" required min="0" readonly style="opacity: 0.85; cursor: not-allowed;">
+                  <span class="form-help-text">API'den gelen referans fiyat değeri</span>
+                </div>
+
+                <div class="form-group">
+                  <label for="inv-date"><i class="fa-solid fa-calendar-days"></i> Tarih</label>
+                  <input type="date" id="inv-date">
+                </div>
+              </div>
+
+              <!-- Dinamik Yatırım Önizleme Kutusu -->
+              <div id="inv-preview-box" class="inv-preview-box hidden">
+                <div class="inv-preview-content">
+                  <i class="fa-solid fa-calculator"></i>
+                  <span id="inv-preview-text">3 × ₺30,00 = ₺90,00</span>
+                </div>
+              </div>
+
+              <button type="submit" class="btn btn-primary btn-block" id="btn-inv-submit">
+                Yatırımı Ekle <i class="fa-solid fa-plus"></i>
+              </button>
+            </form>
+
+            <!-- Önerilen Hisseler Paneli (Sadece Hisse Senedi seçildiğinde gösterilir) -->
+            <div id="suggested-stocks-panel" class="hidden">
+              <div class="suggested-stocks-header">
+                <h4><i class="fa-solid fa-lightbulb text-warning"></i> Önerilen Hisseler</h4>
+                <p>Türkiye'nin önde gelen hisseleri. Yatırım yapmak istediğiniz hisseye tıklayarak form alanlarını otomatik doldurabilirsiniz.</p>
+              </div>
+              <div class="suggested-stocks-grid">
+                <!-- Hisse Kartı 1: ASELS -->
+                <div class="stock-suggest-card" data-code="ASELS" data-price="142">
+                  <div class="stock-suggest-main">
+                    <span class="stock-suggest-code">ASELS</span>
+                    <span class="stock-suggest-price">₺142,00</span>
+                  </div>
+                  <div class="stock-suggest-company">Aselsan</div>
+                  <div class="stock-suggest-desc">Savunma Sanayii Teknolojileri</div>
+                  <div class="stock-suggest-reason"><i class="fa-solid fa-shield-halved text-success"></i> Güçlü savunma siparişleri & ihracat potansiyeli</div>
+                </div>
+
+                <!-- Hisse Kartı 2: THYAO -->
+                <div class="stock-suggest-card" data-code="THYAO" data-price="318">
+                  <div class="stock-suggest-main">
+                    <span class="stock-suggest-code">THYAO</span>
+                    <span class="stock-suggest-price">₺318,00</span>
+                  </div>
+                  <div class="stock-suggest-company">Türk Hava Yolları</div>
+                  <div class="stock-suggest-desc">Havacılık ve Ulaşım Sektörü</div>
+                  <div class="stock-suggest-reason"><i class="fa-solid fa-earth-americas text-primary"></i> Küresel genişleme & güçlü yolcu trafiği</div>
+                </div>
+
+                <!-- Hisse Kartı 3: GARAN -->
+                <div class="stock-suggest-card" data-code="GARAN" data-price="30">
+                  <div class="stock-suggest-main">
+                    <span class="stock-suggest-code">GARAN</span>
+                    <span class="stock-suggest-price">₺30,00</span>
+                  </div>
+                  <div class="stock-suggest-company">Garanti BBVA</div>
+                  <div class="stock-suggest-desc">Bankacılık ve Finans Sektörü</div>
+                  <div class="stock-suggest-reason"><i class="fa-solid fa-building-columns text-warning"></i> Güçlü özsermaye & kârlılık oranları</div>
+                </div>
+
+                <!-- Hisse Kartı 4: TUPRS -->
+                <div class="stock-suggest-card" data-code="TUPRS" data-price="164.50">
+                  <div class="stock-suggest-main">
+                    <span class="stock-suggest-code">TUPRS</span>
+                    <span class="stock-suggest-price">₺164,50</span>
+                  </div>
+                  <div class="stock-suggest-company">Tüpraş</div>
+                  <div class="stock-suggest-desc">Petrol Rafinerisi ve Enerji</div>
+                  <div class="stock-suggest-reason"><i class="fa-solid fa-bolt text-danger"></i> Yüksek rafineri marjları & yeşil dönüşüm</div>
+                </div>
+
+                <!-- Hisse Kartı 5: AKBNK -->
+                <div class="stock-suggest-card" data-code="AKBNK" data-price="52.50">
+                  <div class="stock-suggest-main">
+                    <span class="stock-suggest-code">AKBNK</span>
+                    <span class="stock-suggest-price">₺52,50</span>
+                  </div>
+                  <div class="stock-suggest-company">Akbank</div>
+                  <div class="stock-suggest-desc">Bankacılık ve Finans Sektörü</div>
+                  <div class="stock-suggest-reason"><i class="fa-solid fa-wallet text-success"></i> Dijital liderlik & güçlü net kâr büyümesi</div>
+                </div>
+
+                <!-- Hisse Kartı 6: EREGL -->
+                <div class="stock-suggest-card" data-code="EREGL" data-price="48.20">
+                  <div class="stock-suggest-main">
+                    <span class="stock-suggest-code">EREGL</span>
+                    <span class="stock-suggest-price">₺48,20</span>
+                  </div>
+                  <div class="stock-suggest-company">Erdemir</div>
+                  <div class="stock-suggest-desc">Demir ve Çelik Sanayii</div>
+                  <div class="stock-suggest-reason"><i class="fa-solid fa-industry text-muted"></i> Çelik talebinde toparlanma & yüksek temettü geçmişi</div>
+                </div>
+
+                <!-- Hisse Kartı 7: BIMAS -->
+                <div class="stock-suggest-card" data-code="BIMAS" data-price="485">
+                  <div class="stock-suggest-main">
+                    <span class="stock-suggest-code">BIMAS</span>
+                    <span class="stock-suggest-price">₺485,00</span>
+                  </div>
+                  <div class="stock-suggest-company">BİM</div>
+                  <div class="stock-suggest-desc">Organize Gıda Perakendeciliği</div>
+                  <div class="stock-suggest-reason"><i class="fa-solid fa-cart-shopping text-warning"></i> Enflasyona karşı korumalı defansif yapı</div>
+                </div>
+
+                <!-- Hisse Kartı 8: KCHOL -->
+                <div class="stock-suggest-card" data-code="KCHOL" data-price="210">
+                  <div class="stock-suggest-main">
+                    <span class="stock-suggest-code">KCHOL</span>
+                    <span class="stock-suggest-price">₺210,00</span>
+                  </div>
+                  <div class="stock-suggest-company">Koç Holding</div>
+                  <div class="stock-suggest-desc">Çok Sektörlü Holding</div>
+                  <div class="stock-suggest-reason"><i class="fa-solid fa-briefcase text-primary"></i> Geniş iştirak portföyü & döviz cinsi gelirler</div>
+                </div>
+
+                <!-- Hisse Kartı 9: SASA -->
+                <div class="stock-suggest-card" data-code="SASA" data-price="43.50">
+                  <div class="stock-suggest-main">
+                    <span class="stock-suggest-code">SASA</span>
+                    <span class="stock-suggest-price">₺43,50</span>
+                  </div>
+                  <div class="stock-suggest-company">Sasa Polyester</div>
+                  <div class="stock-suggest-desc">Kimya ve Polyester Üretimi</div>
+                  <div class="stock-suggest-reason"><i class="fa-solid fa-flask text-danger"></i> Stratejik yatırımlar & yerli üretim avantajları</div>
+                </div>
+              </div>
+
+              <!-- Yasal Uyarı Kutu -->
+              <div class="disclaimer-box">
+                <i class="fa-solid fa-triangle-exclamation"></i>
+                <span><strong>Yasal Uyarı:</strong> Burada yer alan veriler örnek amaçlıdır. Kesinlikle yatırım tavsiyesi değildir.</span>
+              </div>
+            </div>
+          </div>
+
+          <!-- Right Column: Investment Portfolio List -->
+          <div class="dashboard-col-history glass">
+            <div class="col-header-list">
+              <h3><i class="fa-solid fa-chart-pie text-accent-icon"></i> Yatırım Portföyüm</h3>
+              <span class="tx-counter-badge" id="inv-counter-text">0 Varlık</span>
+            </div>
+
+            <!-- Scrollable list wrapper for modern investment cards -->
+            <div class="transaction-list-wrapper" id="inv-list-container">
+              <!-- Loading or Empty state gets injected here -->
+              <div class="empty-state-notice">
+                <i class="fa-solid fa-chart-line empty-icon"></i>
+                <p>Henüz yatırım eklenmedi</p>
+              </div>
+            </div>
+          </div>
+        </div>
+      </div> <!-- investment-view sonu -->
+
+      <!-- 3.3. GELİŞMİŞ ANALİZ GÖRÜNÜMÜ -->
+      <div id="analysis-view" class="dashboard-tab-content hidden">
+        <!-- Monthly Summary Grid (4 Cards) -->
+        <div class="financial-grid">
+          <!-- Card 1: Monthly Income -->
+          <div class="fin-card income glass">
+            <div class="fin-card-header">
+              <span class="fin-card-title">Aylık Toplam Gelir</span>
+              <div class="fin-icon income-icon">
+                <i class="fa-solid fa-arrow-down"></i>
+              </div>
+            </div>
+            <div class="fin-card-value" id="monthly-income-value">₺0,00</div>
+            <div class="fin-card-footer text-muted">Bu Ayki Net Gelir Akışı</div>
+          </div>
+
+          <!-- Card 2: Monthly Expense -->
+          <div class="fin-card expense glass">
+            <div class="fin-card-header">
+              <span class="fin-card-title">Aylık Toplam Gider</span>
+              <div class="fin-icon expense-icon">
+                <i class="fa-solid fa-arrow-up"></i>
+              </div>
+            </div>
+            <div class="fin-card-value" id="monthly-expense-value">₺0,00</div>
+            <div class="fin-card-footer text-muted">Bu Ayki Toplam Harcama</div>
+          </div>
+
+          <!-- Card 3: Monthly Savings Rate -->
+          <div class="fin-card savings glass" id="monthly-savings-card">
+            <div class="fin-card-header">
+              <span class="fin-card-title">Aylık Tasarruf Oranı</span>
+              <div class="fin-icon savings-icon">
+                <i class="fa-solid fa-piggy-bank"></i>
+              </div>
+            </div>
+            <div class="fin-card-value" id="monthly-savings-value">0%</div>
+            <div class="fin-card-footer" id="monthly-savings-status">
+              <i class="fa-solid fa-clock"></i> İşlem bekleniyor
+            </div>
+          </div>
+
+          <!-- Card 4: Monthly Top Spending Category -->
+          <div class="fin-card balance glass" id="monthly-top-cat-card" style="border-color: rgba(99, 102, 241, 0.15);">
+            <div class="fin-card-header">
+              <span class="fin-card-title">En Çok Harcanan Kategori</span>
+              <div class="fin-icon balance-icon" style="background: rgba(99, 102, 241, 0.1); color: var(--color-accent);" id="monthly-top-cat-icon">
+                <i class="fa-solid fa-tags"></i>
+              </div>
+            </div>
+            <div class="fin-card-value" id="monthly-top-cat-value" style="font-size: 1.55rem; padding: 4px 0;">Yükleniyor...</div>
+            <div class="fin-card-footer text-muted" id="monthly-top-cat-status">En fazla bütçe harcanan alan</div>
+          </div>
+        </div>
+
+        <!-- Filter & Search Controls Control Panel -->
+        <div class="analysis-controls-card glass" style="margin-top: 24px; padding: 24px; border-radius: var(--radius-lg);">
+          <div class="filter-grid">
+            <div class="form-group">
+              <label for="analysis-timeframe"><i class="fa-solid fa-calendar-days"></i> Tarih Filtresi</label>
+              <select id="analysis-timeframe" style="width: 100%;">
+                <option value="all" selected>Tüm Zamanlar</option>
+                <option value="daily">Günlük (Bugün)</option>
+                <option value="weekly">Haftalık (Son 7 Gün)</option>
+                <option value="monthly">Aylık (Son 30 Gün)</option>
+              </select>
+            </div>
+            <div class="form-group">
+              <label for="analysis-category"><i class="fa-solid fa-list"></i> Kategori Filtresi</label>
+              <select id="analysis-category" style="width: 100%;">
+                <option value="all" selected>Tüm Kategoriler</option>
+                <option value="Market">Market</option>
+                <option value="Fatura">Fatura</option>
+                <option value="Maaş">Maaş</option>
+                <option value="Eğitim">Eğitim</option>
+                <option value="Eğlence">Eğlence</option>
+                <option value="Ulaşım">Ulaşım</option>
+                <option value="Yatırım">Yatırım</option>
+                <option value="Diğer">Diğer</option>
+              </select>
+            </div>
+            <div class="form-group" style="position: relative;">
+              <label for="analysis-search-input"><i class="fa-solid fa-magnifying-glass"></i> İşlem Arama</label>
+              <input type="text" id="analysis-search-input" placeholder="Gelir, gider veya yatırım ara..." style="width: 100%;">
+              <span class="form-help-text">Kategori, açıklama veya yatırım adına göre filtreleme yapabilirsiniz.</span>
+            </div>
+            <div class="form-group">
+              <label style="visibility: hidden; margin-bottom: 6px;">Buton</label>
+              <button class="btn btn-primary btn-block" id="btn-export-pdf" style="height: 48px; background: linear-gradient(135deg, #ef4444, #b91c1c); box-shadow: 0 4px 15px rgba(239, 68, 68, 0.2);">
+                <i class="fa-solid fa-file-pdf" style="font-size: 1.1rem;"></i> Raporu İndir
+              </button>
+            </div>
+          </div>
+        </div>
+
+        <!-- Charts Grid Section -->
+        <div class="dashboard-charts-grid" style="margin-top: 24px;">
+          <!-- Chart 1: Category Expenses -->
+          <div class="chart-card glass">
+            <div class="chart-header">
+              <h3><i class="fa-solid fa-chart-pie text-primary-icon"></i> Seçili Dönem Gider Dağılımı</h3>
+              <p>Filtrelerinize göre harcamalarınızın kategorisel dağılımı.</p>
+            </div>
+            <div class="chart-container">
+              <canvas id="analysis-category-chart"></canvas>
+            </div>
+          </div>
+
+          <!-- Chart 2: Income vs Expense Trend -->
+          <div class="chart-card glass">
+            <div class="chart-header">
+              <h3><i class="fa-solid fa-chart-bar text-accent-icon"></i> Gelir / Gider Karşılaştırması</h3>
+              <p>Filtrelerinize göre toplam gelir ve gider tutarlarınız.</p>
+            </div>
+            <div class="chart-container">
+              <canvas id="analysis-compare-chart"></canvas>
+            </div>
+          </div>
+        </div>
+
+        <!-- Filtered Transaction History Table -->
+        <div class="analysis-table-card glass" style="margin-top: 24px; padding: 28px;">
+          <div class="col-header-list">
+            <h3><i class="fa-solid fa-list-check text-accent-icon"></i> İşlem Kayıtları Tablosu</h3>
+            <span class="tx-counter-badge" id="analysis-tx-counter-text">0 İşlem Listeleniyor</span>
+          </div>
+          <div class="analysis-table-wrapper" id="analysis-table-container" style="overflow-x: auto; margin-top: 16px;">
+            <!-- Dynamic table gets injected here -->
+            <div class="empty-state-notice">
+              <i class="fa-solid fa-receipt empty-icon"></i>
+              <p>Filtrelere uygun herhangi bir işlem bulunamadı.</p>
+            </div>
+          </div>
+        </div>
+
+      </div> <!-- analysis-view sonu -->
+
+      <!-- 3.4. HEDEFLER VE BAŞARILAR GÖRÜNÜMÜ -->
+      <div id="goals-view" class="dashboard-tab-content hidden">
+        <div class="goals-grid" style="display: grid; grid-template-columns: 1fr 1.5fr; gap: 24px;">
+          
+          <!-- Sol Kolon: Hedef Belirleme Formu -->
+          <div class="goals-col-form glass" style="padding: 28px;">
+            <div class="col-header">
+              <h3><i class="fa-solid fa-bullseye text-primary-icon"></i> Finansal Hedeflerim</h3>
+              <p>Aylık hedeflerinizi belirleyin ve ilerlemenizi takip edin.</p>
+            </div>
+            
+            <form id="goals-form" class="transaction-form" style="margin-top: 20px;">
+              <div class="form-group" style="margin-bottom: 16px;">
+                <label for="goal-savings"><i class="fa-solid fa-piggy-bank"></i> Aylık Tasarruf Hedefi (₺)</label>
+                <input type="number" id="goal-savings" placeholder="Örn: 5000" min="0" step="100">
+              </div>
+              <div class="form-group" style="margin-bottom: 16px;">
+                <label for="goal-investment"><i class="fa-solid fa-chart-line"></i> Aylık Yatırım Hedefi (₺)</label>
+                <input type="number" id="goal-investment" placeholder="Örn: 2000" min="0" step="100">
+              </div>
+              <div class="form-group" style="margin-bottom: 24px;">
+                <label for="goal-spending"><i class="fa-solid fa-credit-card"></i> Aylık Harcama Limiti (₺)</label>
+                <input type="number" id="goal-spending" placeholder="Örn: 15000" min="0" step="100">
+              </div>
+              <button type="submit" class="btn btn-primary btn-block" id="btn-goals-submit">
+                <i class="fa-solid fa-floppy-disk"></i> Hedefleri Kaydet
+              </button>
+            </form>
+          </div>
+
+          <!-- Sağ Kolon: İlerleme Çubukları & Rozetler -->
+          <div class="goals-col-progress" style="display: flex; flex-direction: column; gap: 24px;">
+            
+            <!-- İlerleme Çubukları Kartı -->
+            <div class="goals-progress-card glass" style="padding: 28px;">
+              <h3 style="font-size: 1.15rem; font-weight: 700; margin-bottom: 20px; display: flex; align-items: center; gap: 8px;">
+                <i class="fa-solid fa-bars-progress text-accent-icon"></i> Hedef İlerlemem
+              </h3>
+              
+              <div id="goals-progress-container" style="display: flex; flex-direction: column; gap: 20px;">
+                <!-- Tasarruf Progress -->
+                <div class="progress-item">
+                  <div class="progress-header" style="display: flex; justify-content: space-between; margin-bottom: 8px; font-size: 0.9rem; font-weight: 600;">
+                    <span><i class="fa-solid fa-piggy-bank" style="color: var(--color-secondary); margin-right: 6px;"></i> Tasarruf</span>
+                    <span id="progress-text-savings">₺0 / ₺0 (0%)</span>
+                  </div>
+                  <div class="progress-bar-bg" style="width: 100%; height: 12px; background: rgba(255,255,255,0.05); border-radius: var(--radius-full); overflow: hidden;">
+                    <div id="progress-bar-savings" class="progress-bar-fill" style="width: 0%; height: 100%; background: linear-gradient(90deg, #059669, var(--color-secondary)); border-radius: var(--radius-full); transition: width 1s ease-in-out;"></div>
+                  </div>
+                </div>
+
+                <!-- Yatırım Progress -->
+                <div class="progress-item">
+                  <div class="progress-header" style="display: flex; justify-content: space-between; margin-bottom: 8px; font-size: 0.9rem; font-weight: 600;">
+                    <span><i class="fa-solid fa-chart-line" style="color: var(--color-primary); margin-right: 6px;"></i> Yatırım Portföyü</span>
+                    <span id="progress-text-investment">₺0 / ₺0 (0%)</span>
+                  </div>
+                  <div class="progress-bar-bg" style="width: 100%; height: 12px; background: rgba(255,255,255,0.05); border-radius: var(--radius-full); overflow: hidden;">
+                    <div id="progress-bar-investment" class="progress-bar-fill" style="width: 0%; height: 100%; background: linear-gradient(90deg, #0284c7, var(--color-primary)); border-radius: var(--radius-full); transition: width 1s ease-in-out;"></div>
+                  </div>
+                </div>
+
+                <!-- Harcama Limiti Progress -->
+                <div class="progress-item">
+                  <div class="progress-header" style="display: flex; justify-content: space-between; margin-bottom: 8px; font-size: 0.9rem; font-weight: 600;">
+                    <span><i class="fa-solid fa-credit-card" style="color: var(--color-warning); margin-right: 6px;"></i> Harcama Limiti</span>
+                    <span id="progress-text-spending">₺0 / ₺0 (0%)</span>
+                  </div>
+                  <div class="progress-bar-bg" style="width: 100%; height: 12px; background: rgba(255,255,255,0.05); border-radius: var(--radius-full); overflow: hidden;">
+                    <div id="progress-bar-spending" class="progress-bar-fill" style="width: 0%; height: 100%; background: linear-gradient(90deg, #d97706, var(--color-warning)); border-radius: var(--radius-full); transition: width 1s ease-in-out; max-width: 100%;"></div>
+                  </div>
+                </div>
+              </div>
+            </div>
+
+            <!-- Başarı Rozetleri Kartı -->
+            <div class="goals-badges-card glass" style="padding: 28px;">
+              <h3 style="font-size: 1.15rem; font-weight: 700; margin-bottom: 8px; display: flex; align-items: center; gap: 8px;">
+                <i class="fa-solid fa-medal" style="color: #fbbf24;"></i> Başarı Rozetleri
+              </h3>
+              <p style="font-size: 0.85rem; color: var(--text-muted); margin-bottom: 20px;">Finansal hedeflerinize ulaştıkça yeni rozetlerin kilidini açın.</p>
+              
+              <div id="badges-grid" style="display: grid; grid-template-columns: repeat(auto-fit, minmax(130px, 1fr)); gap: 16px;">
+                <!-- Dinamik Rozetler Buraya Gelecek -->
+              </div>
+            </div>
+          </div>
+        </div>
+      </div> <!-- goals-view sonu -->
+
+      <!-- 3.5. KULLANICI AYARLARI VE KİŞİSELLEŞTİRME GÖRÜNÜMÜ -->
+      <div id="settings-view" class="dashboard-tab-content hidden">
+        <!-- Settings Grid Wrapper -->
+        <div class="settings-grid">
+          
+          <!-- Sol Sütun: Profil & Tema Seçici -->
+          <div class="settings-sidebar-column">
+            <!-- Profile Placeholder Widget -->
+            <div class="settings-card glass" style="padding: 28px; text-align: center; border-radius: var(--radius-lg); margin-bottom: 24px;">
+              <div class="profile-avatar-circle" id="settings-avatar-circle" style="width: 100px; height: 100px; border-radius: 50%; background: linear-gradient(135deg, var(--color-primary), var(--color-accent)); display: flex; align-items: center; justify-content: center; margin: 0 auto 16px; font-size: 2.2rem; font-weight: 700; color: #ffffff; box-shadow: 0 0 20px rgba(99, 102, 241, 0.4); text-transform: uppercase;">
+                U
+              </div>
+              <h3 id="settings-display-name" style="margin-bottom: 4px; color: var(--text-light); font-size: 1.25rem;">Kullanıcı Adı</h3>
+              <p id="settings-display-email" class="text-muted" style="font-size: 0.88rem; margin-bottom: 24px;">kullanici@e-posta.com</p>
+              <span class="badge-type badge-type-income" style="font-size: 0.78rem;"><i class="fa-solid fa-shield-halved"></i> FinTrack Standart Üye</span>
+            </div>
+
+            <!-- Tema/Görünüm Ayarları -->
+            <div class="settings-card glass" style="padding: 28px; border-radius: var(--radius-lg);">
+              <h4 style="margin-bottom: 12px; font-weight: 700; font-size: 1.05rem; display: flex; align-items: center; gap: 8px;">
+                <i class="fa-solid fa-palette text-primary-icon"></i> Görünüm Teması
+              </h4>
+              <p class="text-muted" style="font-size: 0.82rem; margin-bottom: 20px;">Uygulamanın renk şemasını zevkinize göre özelleştirin.</p>
+              
+              <!-- Custom Toggle Buttons for Dark/Light theme selection -->
+              <div class="theme-select-container" style="display: flex; gap: 10px;">
+                <button class="btn theme-btn active" id="btn-theme-dark" style="flex: 1; padding: 10px; font-size: 0.85rem; font-weight: 600; display: flex; align-items: center; justify-content: center; gap: 6px; background: rgba(255, 255, 255, 0.05); border: 1px solid var(--border-glass);">
+                  <i class="fa-solid fa-moon"></i> Koyu
+                </button>
+                <button class="btn theme-btn" id="btn-theme-light" style="flex: 1; padding: 10px; font-size: 0.85rem; font-weight: 600; display: flex; align-items: center; justify-content: center; gap: 6px; background: rgba(255, 255, 255, 0.05); border: 1px solid var(--border-glass);">
+                  <i class="fa-solid fa-sun"></i> Açık
+                </button>
+              </div>
+            </div>
+          </div>
+
+          <!-- Sağ Sütun: Profil Güncelleme ve Güvenlik Ayarları -->
+          <div class="settings-main-column" style="display: flex; flex-direction: column; gap: 24px;">
+            <!-- Profil Düzenleme Formu -->
+            <div class="settings-card glass" style="padding: 28px; border-radius: var(--radius-lg);">
+              <h4 style="margin-bottom: 6px; font-weight: 700; font-size: 1.1rem; display: flex; align-items: center; gap: 8px;">
+                <i class="fa-solid fa-user-pen text-accent-icon"></i> Profil Bilgileri
+              </h4>
+              <p class="text-muted" style="font-size: 0.82rem; margin-bottom: 20px;">Hesap profil bilgilerinizi güncelleyin.</p>
+              
+              <form id="settings-profile-form">
+                <div class="settings-form-grid" style="margin-bottom: 16px;">
+                  <div class="form-group">
+                    <label for="settings-name"><i class="fa-solid fa-id-card"></i> Ad Soyad</label>
+                    <input type="text" id="settings-name" required placeholder="Adınız Soyadınız">
+                  </div>
+                  <div class="form-group">
+                    <label for="settings-email"><i class="fa-solid fa-envelope"></i> E-posta Adresi</label>
+                    <input type="email" id="settings-email" required placeholder="ornek@domain.com">
+                  </div>
+                </div>
+                <div style="text-align: right;">
+                  <button type="submit" class="btn btn-primary" id="btn-save-profile" style="padding: 0 24px; height: 42px;">
+                    <i class="fa-solid fa-floppy-disk"></i> Değişiklikleri Kaydet
+                  </button>
+                </div>
+              </form>
+            </div>
+
+            <!-- Güvenlik & Şifre Değiştirme -->
+            <div class="settings-card glass" style="padding: 28px; border-radius: var(--radius-lg);">
+              <h4 style="margin-bottom: 6px; font-weight: 700; font-size: 1.1rem; display: flex; align-items: center; gap: 8px;">
+                <i class="fa-solid fa-lock text-danger"></i> Güvenlik Ayarları
+              </h4>
+              <p class="text-muted" style="font-size: 0.82rem; margin-bottom: 20px;">Şifrenizi güvenli bir şekilde değiştirebilirsiniz.</p>
+              
+              <form id="settings-security-form">
+                <div class="form-group" style="margin-bottom: 16px; position: relative;">
+                  <label for="settings-old-password"><i class="fa-solid fa-key"></i> Eski Şifre</label>
+                  <input type="password" id="settings-old-password" required placeholder="Mevcut Şifreniz" style="padding-right: 40px;">
+                  <button type="button" class="btn-toggle-eye" id="toggle-old-password" style="position: absolute; right: 10px; bottom: 8px; background: none; border: none; color: var(--text-muted); cursor: pointer;">
+                    <i class="fa-regular fa-eye"></i>
+                  </button>
+                </div>
+                
+                <div class="settings-form-grid" style="margin-bottom: 20px;">
+                  <div class="form-group" style="position: relative;">
+                    <label for="settings-new-password"><i class="fa-solid fa-lock"></i> Yeni Şifre</label>
+                    <input type="password" id="settings-new-password" required placeholder="En az 6 karakter" style="padding-right: 40px;">
+                    <button type="button" class="btn-toggle-eye" id="toggle-new-password" style="position: absolute; right: 10px; bottom: 8px; background: none; border: none; color: var(--text-muted); cursor: pointer;">
+                      <i class="fa-regular fa-eye"></i>
+                    </button>
+                  </div>
+                  <div class="form-group" style="position: relative;">
+                    <label for="settings-confirm-password"><i class="fa-solid fa-circle-check"></i> Yeni Şifre Tekrar</label>
+                    <input type="password" id="settings-confirm-password" required placeholder="Şifreyi onaylayın" style="padding-right: 40px;">
+                    <button type="button" class="btn-toggle-eye" id="toggle-confirm-password" style="position: absolute; right: 10px; bottom: 8px; background: none; border: none; color: var(--text-muted); cursor: pointer;">
+                      <i class="fa-regular fa-eye"></i>
+                    </button>
+                  </div>
+                </div>
+
+                <div style="text-align: right;">
+                  <button type="submit" class="btn btn-danger" id="btn-update-password" style="padding: 0 24px; height: 42px; background: var(--color-danger); border-color: var(--color-danger);">
+                    <i class="fa-solid fa-user-shield"></i> Şifreyi Güncelle
+                  </button>
+                </div>
+              </form>
+            </div>
+          </div>
+
+        </div>
+      </div> <!-- settings-view sonu -->
+    </section>
+
+  </main>
+
+  <!-- Footer Area -->
+  <footer class="app-footer">
+    <p>&copy; 2026 FinTrack - Akıllı Finans Yönetimi Arayüzü. Tüm hakları saklıdır.</p>
+  </footer>
+
+  <!-- JS Scripts -->
+  <script src="app.js"></script>
+</body>
+</html>

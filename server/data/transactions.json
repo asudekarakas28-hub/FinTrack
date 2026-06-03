@@ -1,0 +1,86 @@
+[
+  {
+    "_id": "mpk47zlkxtd5zuj9yv",
+    "user": "mpk472wx90q46s2xjqi",
+    "type": "income",
+    "category": "Maaş",
+    "amount": 50000,
+    "description": "",
+    "date": "2026-05-24T00:00:00.000Z"
+  },
+  {
+    "_id": "mpl15mdgsajl2jhggu",
+    "investmentId": "mpl15mdcigw5rnh1z9h",
+    "user": "mphl891drgn6y64orp",
+    "type": "expense",
+    "category": "Yatırım",
+    "amount": 6.65,
+    "description": "1 gr Altın yatırımı yapıldı",
+    "date": "2026-05-25T00:00:00.000Z",
+    "isInvestment": true,
+    "investmentType": "Altın"
+  },
+  {
+    "_id": "mpl578vjsu7blab1vnd",
+    "user": "mphl891drgn6y64orp",
+    "type": "income",
+    "category": "Maaş",
+    "amount": 50000,
+    "description": "Mayıs maaşı",
+    "date": "2026-05-25T00:00:00.000Z"
+  },
+  {
+    "_id": "mpl57xq3r0vz76vkwf",
+    "user": "mphl891drgn6y64orp",
+    "type": "expense",
+    "category": "Market",
+    "amount": 2000,
+    "description": "",
+    "date": "2026-05-25T00:00:00.000Z"
+  },
+  {
+    "_id": "mpwjpszou0xbn4qs34l",
+    "user": "mphl891drgn6y64orp",
+    "type": "income",
+    "category": "Maaş",
+    "amount": 50000,
+    "description": "Haziran maaşı",
+    "date": "2026-06-02T00:00:00.000Z"
+  },
+  {
+    "_id": "mpwjr2r7fyzb8vu7k1m",
+    "investmentId": "mpwjr2r3lkpy4les6a",
+    "user": "mphl891drgn6y64orp",
+    "type": "expense",
+    "category": "Yatırım",
+    "amount": 5013.46,
+    "description": "EREGL hissesi yatırımı eklendi",
+    "date": "2026-06-02T00:00:00.000Z",
+    "isInvestment": true,
+    "investmentType": "Hisse Senedi"
+  },
+  {
+    "_id": "mpx879sdjpja21vex5j",
+    "investmentId": "mpx879sbeepwy1frp75",
+    "user": "mphl891drgn6y64orp",
+    "type": "expense",
+    "category": "Yatırım",
+    "amount": 5670.75,
+    "description": "1 gr Altın yatırımı yapıldı",
+    "date": "2026-06-02T00:00:00.000Z",
+    "isInvestment": true,
+    "investmentType": "Altın"
+  },
+  {
+    "_id": "mpx88wrmmewyi6aguz",
+    "investmentId": "mpx88wriztgonb1xy0l",
+    "user": "mphl891drgn6y64orp",
+    "type": "expense",
+    "category": "Yatırım",
+    "amount": 1159.8,
+    "description": "KCHOL hissesi yatırımı eklendi",
+    "date": "2026-06-02T00:00:00.000Z",
+    "isInvestment": true,
+    "investmentType": "Hisse Senedi"
+  }
+]

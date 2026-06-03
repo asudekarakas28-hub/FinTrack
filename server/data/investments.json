@@ -1,0 +1,145 @@
+[
+  {
+    "_id": "mpifj2ixu699anlcey",
+    "user": "mphkrkuohqjxr05ql1",
+    "type": "Hisse Senedi",
+    "name": "AKBNK",
+    "amount": 10.000001,
+    "purchasePrice": 52.5,
+    "currentPrice": 52.5,
+    "date": "2026-05-23T00:00:00.000Z"
+  },
+  {
+    "_id": "mpifz8rrugae12pqav",
+    "user": "mpifx97vooshgc9xyeq",
+    "type": "Hisse Senedi",
+    "name": "AKBNK",
+    "amount": 10,
+    "purchasePrice": 52.5,
+    "currentPrice": 52.5,
+    "date": "2026-05-23T00:00:00.000Z"
+  },
+  {
+    "_id": "mpixrpjubvlfygr7r4",
+    "user": "mphl891drgn6y64orp",
+    "type": "Hisse Senedi",
+    "name": "GARAN",
+    "amount": 5,
+    "purchasePrice": 122.3,
+    "currentPrice": 122.3,
+    "date": "2026-05-23T00:00:00.000Z"
+  },
+  {
+    "_id": "mpjltz842ofeh7r4z3j",
+    "user": "mphl891drgn6y64orp",
+    "type": "Altın",
+    "name": "Gram Altın",
+    "amount": 5,
+    "purchasePrice": 33.23445,
+    "currentPrice": 6646.89,
+    "date": "2026-05-24T00:00:00.000Z",
+    "unit": "gr"
+  },
+  {
+    "_id": "mpjluxigxukf5ldvd5",
+    "user": "mphl891drgn6y64orp",
+    "type": "Dolar",
+    "name": "Amerikan Doları (USD)",
+    "amount": 10,
+    "purchasePrice": 457.07,
+    "currentPrice": 45.7069,
+    "date": "2026-05-24T00:00:00.000Z"
+  },
+  {
+    "_id": "mpjlviv29scbfvs5jpi",
+    "user": "mphl891drgn6y64orp",
+    "type": "Euro",
+    "name": "Euro (EUR)",
+    "amount": 8,
+    "purchasePrice": 42422,
+    "currentPrice": 53.0276,
+    "date": "2026-05-24T00:00:00.000Z"
+  },
+  {
+    "_id": "mpjlzdhhdycz1b94ek6",
+    "user": "mphl891drgn6y64orp",
+    "type": "Hisse Senedi",
+    "name": "ASELS",
+    "amount": 1,
+    "purchasePrice": 410,
+    "currentPrice": 410,
+    "date": "2026-05-24T00:00:00.000Z"
+  },
+  {
+    "_id": "mpjm00ye4lcw53vjb05",
+    "user": "mphl891drgn6y64orp",
+    "type": "Dolar",
+    "name": "Amerikan Doları (USD)",
+    "amount": 100,
+    "purchasePrice": 4.57069,
+    "currentPrice": 45.7069,
+    "date": "2026-05-24T00:00:00.000Z"
+  },
+  {
+    "_id": "mpjq0964jfllyd21lct",
+    "user": "mphl891drgn6y64orp",
+    "type": "Hisse Senedi",
+    "name": "BIMAS",
+    "amount": 5,
+    "purchasePrice": 1.96375,
+    "currentPrice": 392.75,
+    "date": "2026-05-24T00:00:00.000Z"
+  },
+  {
+    "_id": "mpk593c7bvgwyji4q3v",
+    "user": "mphl891drgn6y64orp",
+    "type": "Hisse Senedi",
+    "name": "TUPRS",
+    "amount": 5,
+    "purchasePrice": 1135,
+    "currentPrice": 243.1,
+    "date": "2026-05-24T00:00:00.000Z"
+  },
+  {
+    "_id": "mpl15mdcigw5rnh1z9h",
+    "user": "mphl891drgn6y64orp",
+    "type": "Altın",
+    "name": "Gram Altın",
+    "amount": 1,
+    "purchasePrice": 6.6482,
+    "currentPrice": 6648.2,
+    "date": "2026-05-25T00:00:00.000Z",
+    "unit": "gr"
+  },
+  {
+    "_id": "mpwjr2r3lkpy4les6a",
+    "user": "mphl891drgn6y64orp",
+    "type": "Hisse Senedi",
+    "name": "EREGL",
+    "amount": 99,
+    "purchasePrice": 50.641,
+    "currentPrice": 40.54,
+    "date": "2026-06-02T00:00:00.000Z"
+  },
+  {
+    "_id": "mpx879sbeepwy1frp75",
+    "user": "mphl891drgn6y64orp",
+    "type": "Altın",
+    "name": "Gram Altın",
+    "amount": 1,
+    "purchasePrice": 5670.75,
+    "currentPrice": 6670.75,
+    "date": "2026-06-02T00:00:00.000Z",
+    "unit": "gr"
+  },
+  {
+    "_id": "mpx88wriztgonb1xy0l",
+    "user": "mphl891drgn6y64orp",
+    "type": "Hisse Senedi",
+    "name": "KCHOL",
+    "amount": 6,
+    "purchasePrice": 193.3,
+    "currentPrice": 193.3,
+    "date": "2026-06-02T00:00:00.000Z"
+  }
+]

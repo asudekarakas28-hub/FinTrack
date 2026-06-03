@@ -1,0 +1,51 @@
+[
+  {
+    "_id": "mphkb1lh90ik8w0yk9",
+    "name": "Test User",
+    "email": "test@example.com",
+    "password": "$2a$10$xie.uw4c8lz6LOjUX3uR/ulrzCkiF1vFmV8Ebwt3RsS3gzQ1LKxpu",
+    "createdAt": "2026-05-22T23:40:01.109Z"
+  },
+  {
+    "_id": "mphkia2bqyqdetqss6c",
+    "name": "Temp User",
+    "email": "temp@example.com",
+    "password": "$2a$10$uIzcmK2HiM3dUMGc3l.9Z.rwAaMKcuEvVBk/S4F2hQg/YZckelAA6",
+    "createdAt": "2026-05-22T23:45:38.675Z"
+  },
+  {
+    "_id": "mphkrkuohqjxr05ql1",
+    "name": "Diagnostic User",
+    "email": "diag@example.com",
+    "password": "$2a$10$MC68NtoqwaZbagWgjFhJr.Tdw.ACORkj2UqE.E9DO5WMcmX3N6Si2",
+    "createdAt": "2026-05-22T23:52:52.560Z"
+  },
+  {
+    "_id": "mphl891drgn6y64orp",
+    "name": "asude karakaş",
+    "email": "asude@gmail.com",
+    "password": "$2a$10$gq60Zof4WnIb9glM8vSxvOHRWVhUx9NKv8IjK09dHp7koOovFJY/K",
+    "createdAt": "2026-05-23T00:05:50.402Z"
+  },
+  {
+    "_id": "mpifx97vooshgc9xyeq",
+    "name": "Validation Test",
+    "email": "val_test@example.com",
+    "password": "$2a$10$fMqoxRuVMg/VJEWFOrKi7utPTA6TC/ebIhmKRtjMRg2UMSwiTTjq6",
+    "createdAt": "2026-05-23T14:25:05.515Z"
+  },
+  {
+    "_id": "mpk472wx90q46s2xjqi",
+    "name": "Sümeyye imamoğlu",
+    "email": "sumeyye@gmail.com",
+    "password": "$2a$10$KdLkniDw/Zn7DVkc/o2u9.Y3L2XJzvEjS3f0bXOqEwsxLsq8ypUI.",
+    "createdAt": "2026-05-24T18:32:20.865Z"
+  },
+  {
+    "_id": "mpk4ptej8tfxj99u7w",
+    "name": "asude karakaş",
+    "email": "asude05@gmail.com",
+    "password": "$2a$10$gq60Zof4WnIb9glM8vSxvOHRWVhUx9NKv8IjK09dHp7koOovFJY/K",
+    "createdAt": "2026-05-24T18:46:55.003Z"
+  }
+]
